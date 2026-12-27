@@ -31,8 +31,9 @@ Second visual pass on the cinematic redesign. First pass established a coherent 
 - **Accessibility:** WCAG AA small-text contrast (`white/60`+), visible focus rings, proper ARIA labels.
 
 ## Files in Scope
-`src/index.css`, `tailwind.config.ts`, `src/components/HeroSection.tsx`, `OptimizedMediaCard.tsx`, `MediaCarousel.tsx`, `Top10Carousel.tsx`, `ContinueWatchingCarousel.tsx`, `Navbar.tsx`, `MediaModal.tsx`, `Discover.tsx`, `SearchBar.tsx`, `AiSearchPanel.tsx`, `Footer.tsx`, `Index.tsx`, `public/robots.txt`.
+`src/index.css`, `tailwind.config.ts`, `src/components/HeroSection.tsx`, `OptimizedMediaCard.tsx`, `MediaCarousel.tsx`, `Top10Carousel.tsx`, `ContinueWatchingCarousel.tsx`, `Navbar.tsx`, `MediaModal.tsx`, `Discover.tsx`, `SearchBar.tsx`, `Footer.tsx`, `Index.tsx`, `public/robots.txt`.
 
 ## Verification
 - `npx tsc -b` → 0 errors; `npm run lint` → no new errors vs baseline.
-- Local dev smoke (`vite.dev.local.mjs`) + Vercel deploy + HTTP 200 on short alias and deep routes.
+- Vercel production deploy: `manyflix-redesign.vercel.app` — HTTP 200, TMDB key + player URL embedded, deep routes (`/discover`, `/movie/550`, `/anime`) = 200.
+- `README.md` updated with final live URL; GitHub `redesign/cinematic-ui` branch pushed.

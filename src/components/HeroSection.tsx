@@ -19,7 +19,7 @@ const GENRE_MAP: Record<number, string> = {
   10762: 'Kids', 10765: 'Sci-Fi & Fantasy', 10768: 'War & Politics',
 };
 
-const ROTATE_MS = 9000;
+const ROTATE_MS = 20000;
 
 const getMediaType = (item: Movie | TVShow): 'movie' | 'tv' => ('title' in item ? 'movie' : 'tv');
 const getTitle = (item: Movie | TVShow) => ('title' in item ? item.title : item.name);
