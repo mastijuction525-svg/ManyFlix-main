@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://manyflix.example/anime/bleach-30984</loc>
+    <loc>http://localhost:8080/anime/a-certain-dark-item-284580</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zMaqNvoaeTD6XYszBkz6Oz6ngWK.jpg</image:loc>
+      <image:title>A Certain Dark Item</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/anime/black-clover-73223</loc>
+    <lastmod>2017-10-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uZUtoVChBGhNj9OfrM2LYpwBm8E.jpg</image:loc>
+      <image:title>Black Clover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/anime/bleach-30984</loc>
     <lastmod>2004-10-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -11,47 +31,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/anime/cyberpunk-edgerunners-105248</loc>
-    <lastmod>2022-09-13</lastmod>
+    <loc>http://localhost:8080/anime/blue-box-207347</loc>
+    <lastmod>2024-10-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg</image:loc>
-      <image:title>Cyberpunk: Edgerunners</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/mVAWCCNBxPX3EUf9XhcFff4wW5V.jpg</image:loc>
+      <image:title>Blue Box</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/anime/dragon-ball-super-beerus-312359</loc>
-    <lastmod>2026-10-11</lastmod>
+    <loc>http://localhost:8080/anime/firefly-wedding-320909</loc>
+    <lastmod>2026-10-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg</image:loc>
-      <image:title>Dragon Ball Super: Beerus</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/954dt0dTqoUhIW0EvMFZ0KvVQmk.jpg</image:loc>
+      <image:title>Firefly Wedding</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/anime/jojo-s-bizarre-adventure-45790</loc>
-    <lastmod>2012-10-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg</image:loc>
-      <image:title>JoJo&apos;s Bizarre Adventure</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/anime/mushoku-tensei-jobless-reincarnation-94664</loc>
-    <lastmod>2021-01-11</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/gLKOYIMyKlUHW0SVdskhgf9C0yy.jpg</image:loc>
-      <image:title>Mushoku Tensei: Jobless Reincarnation</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/anime/one-piece-37854</loc>
+    <loc>http://localhost:8080/anime/one-piece-37854</loc>
     <lastmod>1999-10-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -61,7 +61,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/anime/re-zero-starting-life-in-another-world-65942</loc>
+    <loc>http://localhost:8080/anime/ranma1-2-259140</loc>
+    <lastmod>2024-10-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/cDThx8yRYbdPOSgHbjihS4q7GYc.jpg</image:loc>
+      <image:title>Ranma1/2</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/anime/re-zero-starting-life-in-another-world-65942</loc>
     <lastmod>2016-04-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -71,7 +81,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/anime/the-apothecary-diaries-220542</loc>
+    <loc>http://localhost:8080/anime/spirit-circle-341099</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/4xzrAtYo1RJtQFum3j8fnbfeHtX.jpg</image:loc>
+      <image:title>Spirit Circle</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/anime/the-apothecary-diaries-220542</loc>
     <lastmod>2023-10-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -81,7 +101,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/anime/the-ramparts-of-ice-283428</loc>
+    <loc>http://localhost:8080/anime/the-exiled-heavy-knight-knows-how-to-game-the-system-270603</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bADzMfofNWYdxLnlqNuMkO6du34.jpg</image:loc>
+      <image:title>The Exiled Heavy Knight Knows How to Game the System</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/anime/the-ramparts-of-ice-283428</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -91,57 +121,57 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/ali-g-who-iz-i-1727734</loc>
-    <lastmod>2026-10-22</lastmod>
+    <loc>http://localhost:8080/anime/tokyo-revengers-105009</loc>
+    <lastmod>2021-04-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/uTyVxPeWX8Ai30IQoyDDQONNcq.jpg</image:loc>
-      <image:title>Ali G: Who Iz I?</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/arB3L9pZZBSzUPSC8BEv8c3X0bF.jpg</image:loc>
+      <image:title>Tokyo Revengers</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/animals-1236045</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>http://localhost:8080/movie/aakasamlo-oka-tara-1322273</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/iISM36voS1E8gX9BM0DVK0kgi3E.jpg</image:loc>
-      <image:title>Animals</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg</image:loc>
+      <image:title>Aakasamlo Oka Tara</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/apocalypse-z-new-world-1507696</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>http://localhost:8080/movie/adhure-hum-adhure-tum-1395907</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/plu8tTviVZDO5jP7nzNXsDHLu8P.jpg</image:loc>
-      <image:title>Apocalypse Z: New World</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/5pjw3oUhvXzcAxeDPkWz7q84Kgi.jpg</image:loc>
+      <image:title>Adhure Hum Adhure Tum</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/avaraachan-sons-1290035</loc>
-    <lastmod>2026-10-02</lastmod>
+    <loc>http://localhost:8080/movie/artificial-1492198</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/xFCMObAyeWE7iWFH30XNiOjcWsv.jpg</image:loc>
-      <image:title>Avaraachan &amp; Sons</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg</image:loc>
+      <image:title>Artificial</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/avengers-doomsday-1003596</loc>
+    <loc>http://localhost:8080/movie/avengers-doomsday-1003596</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/7UN7WiNgXnKNneFx7V4nDm92luk.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg</image:loc>
       <image:title>Avengers: Doomsday</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/backrooms-1083381</loc>
+    <loc>http://localhost:8080/movie/backrooms-1083381</loc>
     <lastmod>2026-05-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -151,37 +181,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/bad-apples-1198654</loc>
-    <lastmod>2026-09-10</lastmod>
+    <loc>http://localhost:8080/movie/bad-day-1515392</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/pcPLnxCThCIo9JFQIMFX4kAE5Yz.jpg</image:loc>
-      <image:title>Bad Apples</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/73tLeWhmuXxpLvAIkhvy94h5HQ.jpg</image:loc>
+      <image:title>Bad Day</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/baththa-1515692</loc>
-    <lastmod>2026-10-01</lastmod>
+    <loc>http://localhost:8080/movie/batman-knightfall-part-2-knightquest-1389765</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/cWY636zXGECkRHbrqhQdFyP9n69.jpg</image:loc>
-      <image:title>Baththa</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/fCzWH8gImd5oAmT5d89fPw66IsA.jpg</image:loc>
+      <image:title>Batman: Knightfall Part 2: Knightquest</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/buddy-1514026</loc>
-    <lastmod>2026-08-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg</image:loc>
-      <image:title>Buddy</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/clayface-1400940</loc>
+    <loc>http://localhost:8080/movie/clayface-1400940</loc>
     <lastmod>2026-10-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -191,57 +211,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/collision-course-1571955</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/movie/club-kid-1585239</loc>
+    <lastmod>2026-11-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/s2eAK0uiODjlNUSIiOBwdp3at2u.jpg</image:loc>
-      <image:title>Collision Course</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg</image:loc>
+      <image:title>Club Kid</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/coyote-vs-acme-1204680</loc>
-    <lastmod>2026-08-20</lastmod>
+    <loc>http://localhost:8080/movie/crappy-birthday-to-you-1619544</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/kYDCl2y0VPvhT5eYWbMRInPoB03.jpg</image:loc>
-      <image:title>Coyote vs. Acme</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/avegSVrGQvMyHlD4Bh0q3n10Yks.jpg</image:loc>
+      <image:title>Crappy Birthday to You</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/crawlers-1376400</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/lNXeEpg4yLSRwXwOeR5lbPgwbqL.jpg</image:loc>
-      <image:title>Crawlers</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/de-gaulle-liberte-1165369</loc>
-    <lastmod>2026-06-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/297x0HIqSCp19pN9wlduK9PONRv.jpg</image:loc>
-      <image:title>De Gaulle: Liberté</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/de-gaulle-resistance-1165366</loc>
-    <lastmod>2026-06-03</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/ylXQDz9eAQuC785UQaz5wum2GSe.jpg</image:loc>
-      <image:title>De Gaulle: Résistance</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/digger-1248832</loc>
+    <loc>http://localhost:8080/movie/digger-1248832</loc>
     <lastmod>2026-09-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -251,77 +241,67 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/don-t-trouble-the-trouble-1261763</loc>
-    <lastmod>2026-10-02</lastmod>
+    <loc>http://localhost:8080/movie/disclosure-day-1275779</loc>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/A0uqqpeLhGfOsW6muky7xvLd8Qf.jpg</image:loc>
-      <image:title>Don&apos;t Trouble the Trouble</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/AnJ8IQJI23hNpYXVNaythu061Ru.jpg</image:loc>
+      <image:title>Disclosure Day</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/drive-the-pretenders-1596275</loc>
-    <lastmod>2026-10-27</lastmod>
+    <loc>http://localhost:8080/movie/doomsday-avengers-1884240</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/s9syckECnUYhKePQ1A0DC0mFVZ9.jpg</image:loc>
-      <image:title>Drive - The Pretenders</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/2ucAjMiy2EKeYot1Oe9JT0t7cvJ.jpg</image:loc>
+      <image:title>Doomsday Avengers</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/dune-part-three-1170608</loc>
+    <loc>http://localhost:8080/movie/dune-part-three-1170608</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/glt0v4I89rMWstDNCaFXc5SNyO1.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg</image:loc>
       <image:title>Dune: Part Three</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/dunhuang-warriors-1089598</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/zIzru6pQiHi9FNWZ4W3Gx2a9uor.jpg</image:loc>
-      <image:title>Dunhuang Warriors</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/ebenezer-1567605</loc>
+    <loc>http://localhost:8080/movie/ebenezer-1567605</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/6H2N59jJW1hZEzn2ZdrMvJw5vNI.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg</image:loc>
       <image:title>Ebenezer</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/forgotten-island-1465063</loc>
-    <lastmod>2026-09-10</lastmod>
+    <loc>http://localhost:8080/movie/fatherland-1437696</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/myd1K3gefdNAWFsGNRDdMeiK9Qg.jpg</image:loc>
-      <image:title>Forgotten Island</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/oNejN1l69nBF8LdQwy5FkAQZT44.jpg</image:loc>
+      <image:title>Fatherland</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/gajab-raat-1453407</loc>
-    <lastmod>2026-10-23</lastmod>
+    <loc>http://localhost:8080/movie/ghost-soldier-1562642</loc>
+    <lastmod>2026-11-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/e4N7M52cBbyi24xLga8yI6yt1u1.jpg</image:loc>
-      <image:title>Gajab Raat</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg</image:loc>
+      <image:title>Ghost Soldier</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/godzilla-minus-zero-1381071</loc>
+    <loc>http://localhost:8080/movie/godzilla-minus-zero-1381071</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -331,47 +311,77 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/hanging-by-a-wire-1480856</loc>
-    <lastmod>2026-10-21</lastmod>
+    <loc>http://localhost:8080/movie/grotesqqque-1313587</loc>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/duZIrDULyk3PBIxoUmKXm3uqlBv.jpg</image:loc>
-      <image:title>Hanging by a Wire</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/tLiCExCaevA5t2mXwsW6qUfimVE.jpg</image:loc>
+      <image:title>GROTESQQQUE</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/hexed-1538497</loc>
+    <loc>http://localhost:8080/movie/heart-of-the-beast-1263337</loc>
+    <lastmod>2026-09-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg</image:loc>
+      <image:title>Heart of the Beast</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/hexed-1538497</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/3zxrelHqoPJwOP4oj4Wq1cNOUdG.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg</image:loc>
       <image:title>Hexed</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/hope-1058424</loc>
-    <lastmod>2026-07-15</lastmod>
+    <loc>http://localhost:8080/movie/i-play-rocky-1286656</loc>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg</image:loc>
-      <image:title>Hope</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/dvIH9e3WyiyRwFaZF6D8k3FBJgp.jpg</image:loc>
+      <image:title>I Play Rocky</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/ice-cream-man-1477712</loc>
-    <lastmod>2026-08-03</lastmod>
+    <loc>http://localhost:8080/movie/jumanji-open-world-1260649</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/w2dr5aFRtRB1ojcHbCEPlfTXkbf.jpg</image:loc>
-      <image:title>Ice Cream Man</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg</image:loc>
+      <image:title>Jumanji: Open World</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/la-bola-negra-1422041</loc>
+    <loc>http://localhost:8080/movie/killing-castro-1213643</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pxiUYMlevGn56mnfPqfADdvo9ab.jpg</image:loc>
+      <image:title>Killing Castro</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/king-1145110</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg</image:loc>
+      <image:title>King</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/la-bola-negra-1422041</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -381,67 +391,37 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/mama-bear-1810511</loc>
-    <lastmod>2026-10-29</lastmod>
+    <loc>http://localhost:8080/movie/michael-936075</loc>
+    <lastmod>2026-04-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/vh4IC30MNGk8shVGE6fJ81ZI6dY.jpg</image:loc>
-      <image:title>Mama Bear</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/dueFqKLvjftnELZaGYwY7xinfaI.jpg</image:loc>
+      <image:title>Michael</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/masterplan-1561726</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>http://localhost:8080/movie/mission-cross-2-1579433</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/5xmXVd7nCK3tAo34XkO58SxUCip.jpg</image:loc>
-      <image:title>Masterplan</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/hENLQClvW3STH0OFD4ZnnDnHaiy.jpg</image:loc>
+      <image:title>Mission: Cross 2</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/matchbox-the-movie-1148365</loc>
-    <lastmod>2026-10-05</lastmod>
+    <loc>http://localhost:8080/movie/o-m-operation-mole-1384528</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/aHhHRz6nOpwkqJs5ASeRGAdK2dt.jpg</image:loc>
-      <image:title>Matchbox the Movie</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg</image:loc>
+      <image:title>O.M: Operation Mole</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/moana-1108427</loc>
-    <lastmod>2026-07-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/gaet1xQ2nxrG0V1Ep9T20ZMNEIC.jpg</image:loc>
-      <image:title>Moana</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/mutiny-1288445</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/pu2VxGlpGwffOx292w18b1tv96j.jpg</image:loc>
-      <image:title>Mutiny</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/never-after-dark-1629051</loc>
-    <lastmod>2026-06-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/5FgJEzfS9Sz2ncei1jdDmkNC9n8.jpg</image:loc>
-      <image:title>Never After Dark</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/obsession-1339713</loc>
+    <loc>http://localhost:8080/movie/obsession-1339713</loc>
     <lastmod>2026-05-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -451,27 +431,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/other-mommy-1400837</loc>
-    <lastmod>2026-10-07</lastmod>
+    <loc>http://localhost:8080/movie/paper-tiger-1381273</loc>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg</image:loc>
-      <image:title>Other Mommy</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg</image:loc>
+      <image:title>Paper Tiger</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/permis-de-detruire-1538731</loc>
-    <lastmod>2026-07-01</lastmod>
+    <loc>http://localhost:8080/movie/possible-love-1483525</loc>
+    <lastmod>2026-09-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/gZQmPbQ9jo44jj9h4OSb61j14RD.jpg</image:loc>
-      <image:title>Permis de détruire</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg</image:loc>
+      <image:title>Possible Love</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/primetime-1375441</loc>
+    <loc>http://localhost:8080/movie/primetime-1375441</loc>
     <lastmod>2026-09-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -481,27 +461,67 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/ramayana-rise-of-a-legend-656908</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>http://localhost:8080/movie/project-hail-mary-687163</loc>
+    <lastmod>2026-03-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/hz2Hv8tPToHvQ7HaxzqeLvahmcJ.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg</image:loc>
+      <image:title>Project Hail Mary</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/proxies-1623160</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3WZXLIvgxsz2S9DcGEgsg4mYa5l.jpg</image:loc>
+      <image:title>Proxies</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/ramayana-rise-of-a-legend-656908</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg</image:loc>
       <image:title>Ramayana: Rise of a Legend</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/resident-evil-1423191</loc>
+    <loc>http://localhost:8080/movie/ray-gunn-940009</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg</image:loc>
+      <image:title>Ray Gunn</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/resident-evil-1423191</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/i7UyjfPio0VFHB9rBUZSFyhOoM8.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/gAgWJhUSQWCgtKR8170nMkYlBda.jpg</image:loc>
       <image:title>Resident Evil</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/runner-1377237</loc>
+    <loc>http://localhost:8080/movie/revenge-1620334</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/gZr9x7N980CwcOrTYyY90Y8vokf.jpg</image:loc>
+      <image:title>Revenge</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/runner-1377237</loc>
     <lastmod>2026-09-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -511,57 +531,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/sacrifice-1284186</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>http://localhost:8080/movie/sonic-the-hedgehog-4-1401586</loc>
+    <lastmod>2027-03-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/SGH7mlgfDyGgRCi2At62Ljg3zV.jpg</image:loc>
-      <image:title>Sacrifice</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg</image:loc>
+      <image:title>Sonic the Hedgehog 4</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/sense-and-sensibility-1503762</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/czsyPHosFNbh4PPqXfqWu1aBXnA.jpg</image:loc>
-      <image:title>Sense and Sensibility</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/shaun-the-sheep-the-beast-of-mossy-bottom-1477104</loc>
-    <lastmod>2026-09-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/gayX49siwXf8eNs16rtk1fI91Ey.jpg</image:loc>
-      <image:title>Shaun the Sheep: The Beast of Mossy Bottom</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/si-yugandhar-1811964</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/mIK5YnqQWKZxyQgaeDDVywUxNWo.jpg</image:loc>
-      <image:title>SI Yugandhar</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/sigma-1395215</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/18Lhkc3nf92bY1cacQomXIqihhN.jpg</image:loc>
-      <image:title>Sigma</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/spider-man-brand-new-day-969681</loc>
+    <loc>http://localhost:8080/movie/spider-man-brand-new-day-969681</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -571,48 +551,38 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/street-fighter-1153576</loc>
+    <loc>http://localhost:8080/movie/street-fighter-1153576</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/ccxdepKqORLwccbzvO4eAGkN0IC.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg</image:loc>
       <image:title>Street Fighter</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/surviving-hurricane-otis-1780005</loc>
-    <lastmod>2026-10-23</lastmod>
+    <loc>http://localhost:8080/movie/the-angry-birds-movie-3-1300926</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/chZa8Jd9kSDj11bekGjwwotFPEw.jpg</image:loc>
-      <image:title>Surviving Hurricane Otis</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/xyml31x5gu23tOMIFJ43XO4aTD6.jpg</image:loc>
+      <image:title>The Angry Birds Movie 3</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/tenzing-1288069</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>http://localhost:8080/movie/the-beekeeper-2-1440769</loc>
+    <lastmod>2027-01-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg</image:loc>
-      <image:title>Tenzing</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg</image:loc>
+      <image:title>The Beekeeper 2</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-birthday-gift-1789549</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/jqGFILLsEDwsLteNDQextojsYFV.jpg</image:loc>
-      <image:title>The Birthday​ Gift​</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/the-cat-in-the-hat-1117898</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>http://localhost:8080/movie/the-cat-in-the-hat-1117898</loc>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -621,17 +591,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-cycle-1290418</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>http://localhost:8080/movie/the-chosen-the-three-kings-1822888</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/n5gSNf55KWfDc9hqP4H1KCCSutE.jpg</image:loc>
-      <image:title>The Cycle</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/pNqSTOACufAVr8GPLz0qXmxAYNs.jpg</image:loc>
+      <image:title>The Chosen: The Three Kings</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-dog-stars-1384216</loc>
+    <loc>http://localhost:8080/movie/the-debut-1391239</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg</image:loc>
+      <image:title>The Debut</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/the-dog-stars-1384216</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -641,27 +621,77 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-end-of-oak-street-1101383</loc>
-    <lastmod>2026-08-12</lastmod>
+    <loc>http://localhost:8080/movie/the-drama-1325734</loc>
+    <lastmod>2026-04-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg</image:loc>
-      <image:title>The End of Oak Street</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg</image:loc>
+      <image:title>The Drama</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-hunger-games-sunrise-on-the-reaping-1300968</loc>
+    <loc>http://localhost:8080/movie/the-fix-1228834</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jlP8XDjZN89GrpM3je5Uf8Grqx8.jpg</image:loc>
+      <image:title>The Fix</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/the-further-mis-adventures-of-cliff-booth-1457866</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg</image:loc>
+      <image:title>THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/the-hunger-games-sunrise-on-the-reaping-1300968</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/j1MNyNNgNQL6f27cb3m3uKaPKd6.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/5ffVOGY3x3Sn3jovzvycJeizpks.jpg</image:loc>
       <image:title>The Hunger Games: Sunrise on the Reaping</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-odyssey-1368337</loc>
+    <loc>http://localhost:8080/movie/the-invite-950028</loc>
+    <lastmod>2026-06-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/b7Dr8Chzse8VagexAporUu2RtLx.jpg</image:loc>
+      <image:title>The Invite</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/the-legend-of-zelda-1177369</loc>
+    <lastmod>2027-04-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9qA9JEwEKbnkLuy03uPiRUpdHZ.jpg</image:loc>
+      <image:title>The Legend of Zelda</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/the-man-with-the-bag-1137888</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg</image:loc>
+      <image:title>The Man with the Bag</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/the-odyssey-1368337</loc>
     <lastmod>2026-07-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -671,17 +701,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/the-weight-1433583</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>http://localhost:8080/movie/the-only-living-pickpocket-in-new-york-1458099</loc>
+    <lastmod>2026-10-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/8i5iZV50CoEtmDCFM7RSxCkpE8h.jpg</image:loc>
-      <image:title>The Weight</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/zNh3rksFBTAGC426LBTwQlhehdB.jpg</image:loc>
+      <image:title>The Only Living Pickpocket in New York</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/toy-story-5-1084244</loc>
+    <loc>http://localhost:8080/movie/the-unknown-1182935</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sjCTd6tDNUUWtoNkK5VFPPRxuJF.jpg</image:loc>
+      <image:title>The Unknown</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/toy-story-5-1084244</loc>
     <lastmod>2026-06-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -691,17 +731,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/v-1567937</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/rNqQQ3hFknhKpy8OTyGfzk7FY20.jpg</image:loc>
-      <image:title>V</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/movie/verity-1283515</loc>
+    <loc>http://localhost:8080/movie/verity-1283515</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -711,7 +741,37 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/whalefall-1255833</loc>
+    <loc>http://localhost:8080/movie/violent-night-2-1078446</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/t0zYMWVgI04TaPfKRmsDWzHkwJ2.jpg</image:loc>
+      <image:title>Violent Night 2</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/vrushakarma-1395627</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg</image:loc>
+      <image:title>Vrushakarma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/werwulf-1421903</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg</image:loc>
+      <image:title>Werwulf</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/movie/whalefall-1255833</loc>
     <lastmod>2026-10-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -721,177 +781,77 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/wicker-1195803</loc>
-    <lastmod>2026-10-21</lastmod>
+    <loc>http://localhost:8080/movie/wild-horse-nine-891621</loc>
+    <lastmod>2026-10-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg</image:loc>
-      <image:title>Wicker</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg</image:loc>
+      <image:title>Wild Horse Nine</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/wildwood-791523</loc>
-    <lastmod>2026-10-19</lastmod>
+    <loc>http://localhost:8080/movie/wildwood-791523</loc>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/8g7q6o54WfKWRmUQ0Ye8OskevUY.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg</image:loc>
       <image:title>Wildwood</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/you-can-see-everything-1765072</loc>
+    <loc>http://localhost:8080/movie/you-can-see-everything-1765072</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/Ap8QwmKfSjYbWC4XIP8w9pdn72O.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg</image:loc>
       <image:title>You Can See Everything</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/movie/you-me-us-1541477</loc>
-    <lastmod>2026-10-29</lastmod>
+    <loc>http://localhost:8080/tv/12-12-12-254630</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/4Gw8ukw5aAUP1uzNtYZ0CNTUy5A.jpg</image:loc>
-      <image:title>You, Me, Us</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg</image:loc>
+      <image:title>12 12 12</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/9-1-1-75219</loc>
-    <lastmod>2018-01-03</lastmod>
+    <loc>http://localhost:8080/tv/absolute-resonance-337989</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/u6HuWWohheyzAj5PUn4rBd0eH92.jpg</image:loc>
-      <image:title>9-1-1</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/4H7El1JjoEaLY3YfmZI2BLcd3eW.jpg</image:loc>
+      <image:title>Absolute Resonance</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/a-couple-of-lies-336240</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/tv/amazing-night-257161</loc>
+    <lastmod>2024-06-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/xJupFp4GS4sRwH5xTEJLvvnNqaq.jpg</image:loc>
-      <image:title>A Couple of Lies</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/jOoIvXpHOj8xnFHMMbXhw5OHnBq.jpg</image:loc>
+      <image:title>Amazing Night</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/akka-243555</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/tv/call-the-midwife-sisters-in-arms-334919</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/cF0Ao5K99yDAWU1UFR72IbIc3OD.jpg</image:loc>
-      <image:title>Akka</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/YCH3NPIVeJW9eK2JSnIwv5KEjY.jpg</image:loc>
+      <image:title>Call the Midwife: Sisters in Arms</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/american-horror-story-1413</loc>
-    <lastmod>2011-10-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/yCkPLQ10qKIUgRBXmQVVMF1h96d.jpg</image:loc>
-      <image:title>American Horror Story</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/avatar-seven-havens-284833</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/u62d0BPqsdv2TUDifcMmoePbHPL.jpg</image:loc>
-      <image:title>Avatar: Seven Havens</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/balaraw-blood-island-313699</loc>
-    <lastmod>2026-10-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/qgXCl86fh4EgaQlMpGQYSes1n2u.jpg</image:loc>
-      <image:title>Balaraw: Blood Island</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/cannibal-poet-340285</loc>
-    <lastmod>2026-10-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/h65U3K1evI9MWv2m8kzUgNLnoqq.jpg</image:loc>
-      <image:title>Cannibal Poet</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/carrie-288673</loc>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/6mUMquPQBFJGqTACS3Azkwwrx8d.jpg</image:loc>
-      <image:title>Carrie</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/chicago-p-d-58841</loc>
-    <lastmod>2014-01-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/w7R4ooo2IbOfBKOoMDwaiMGsNQf.jpg</image:loc>
-      <image:title>Chicago P.D.</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/collision-331033</loc>
-    <lastmod>2026-09-07</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/ue1kLkkh9AbhnEs1sfY0Jo2f6Fy.jpg</image:loc>
-      <image:title>Collision</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/crystal-lake-213562</loc>
-    <lastmod>2026-10-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/3ENhExiD2fcjk5FX0AcAXcvLu9N.jpg</image:loc>
-      <image:title>Crystal Lake</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/dark-matter-196322</loc>
-    <lastmod>2024-05-07</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/2DPmTlv8F0V1TQBPmlsGOVOhtWk.jpg</image:loc>
-      <image:title>Dark Matter</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/dead-end-job-289517</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/1yobke0bpfNOazuF9wW7QbM2GER.jpg</image:loc>
-      <image:title>Dead-End Job</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/dexter-resurrection-259909</loc>
+    <loc>http://localhost:8080/tv/dexter-resurrection-259909</loc>
     <lastmod>2025-07-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -901,27 +861,57 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/doctor-x-mafia-in-white-293610</loc>
-    <lastmod>2026-10-09</lastmod>
+    <loc>http://localhost:8080/tv/emily-in-paris-82596</loc>
+    <lastmod>2020-10-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/nDDVzQfv95PGwj9nV2fJvUrkcvU.jpg</image:loc>
-      <image:title>Doctor X: Mafia in White</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/wPfMtuCyACsDMMSw4YACpmVWhC0.jpg</image:loc>
+      <image:title>Emily in Paris</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/final-table-316702</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>http://localhost:8080/tv/eshref-tek-337372</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/uaMjtALuvZC7dGkYllGKKWEWW1J.jpg</image:loc>
-      <image:title>Final Table</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg</image:loc>
+      <image:title>Eshref Tek</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/from-124364</loc>
+    <loc>http://localhost:8080/tv/family-guy-1434</loc>
+    <lastmod>1999-01-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3PFsEuAiyLkWsP4GG6dIV37Q6gu.jpg</image:loc>
+      <image:title>Family Guy</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/family-matters-236356</loc>
+    <lastmod>2024-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/wJpyuCzi9rYTC2pyw4lWds1DX3Q.jpg</image:loc>
+      <image:title>Family Matters</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/frisco-king-296244</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9wNdTWthGpTZZaOBKlO07pK77pU.jpg</image:loc>
+      <image:title>Frisco King</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/from-124364</loc>
     <lastmod>2022-02-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -931,77 +921,57 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/ghosts-126027</loc>
-    <lastmod>2021-10-07</lastmod>
+    <loc>http://localhost:8080/tv/harry-potter-224377</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/8yBQYa6AdvMY5H9CiAv0HkvF3UE.jpg</image:loc>
-      <image:title>Ghosts</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/zqhAvZvEQ51ocWegraztkwAEucN.jpg</image:loc>
+      <image:title>Harry Potter</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/has-fallen-232018</loc>
-    <lastmod>2024-09-23</lastmod>
+    <loc>http://localhost:8080/tv/house-of-the-dragon-94997</loc>
+    <lastmod>2022-08-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/eyK6fy2NWfjmyBjUvRAR14FynPK.jpg</image:loc>
-      <image:title>Has Fallen</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg</image:loc>
+      <image:title>House of the Dragon</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/how-to-ruin-diwali-meet-the-parents-336241</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/tv/liao-zhai-284200</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/84CWUqIiQCfCyC7epKT8y24DGRd.jpg</image:loc>
-      <image:title>How to Ruin Diwali: Meet the Parents</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/SLUwjcKFz8y7zGfjlYSPFNJXyC.jpg</image:loc>
+      <image:title>Liao Zhai</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/lanterns-95350</loc>
-    <lastmod>2026-08-16</lastmod>
+    <loc>http://localhost:8080/tv/ludwig-243360</loc>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/rb94rKVIzLyfWufIN7WqLvadBDH.jpg</image:loc>
-      <image:title>Lanterns</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/6xpAG4tJKhRT6y2Uxw2nAJareoQ.jpg</image:loc>
+      <image:title>Ludwig</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/love-in-disguise-303745</loc>
-    <lastmod>2026-10-19</lastmod>
+    <loc>http://localhost:8080/tv/maxton-hall-the-world-between-us-250670</loc>
+    <lastmod>2024-05-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/kSAXIAovLC4z7Wp2Hy8oqLmpkox.jpg</image:loc>
-      <image:title>Love in Disguise</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/slKAbvY2CjAIyJFqoLSh1WICzg6.jpg</image:loc>
+      <image:title>Maxton Hall – The World Between Us</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/lupin-96677</loc>
-    <lastmod>2021-01-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/h6Z2oogE4mJk2uffdtIlLhb0EHx.jpg</image:loc>
-      <image:title>Lupin</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/marshals-290856</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/zV1MRb6eqx6Uj3NSXquZFfz75pa.jpg</image:loc>
-      <image:title>Marshals</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/mobland-247718</loc>
+    <loc>http://localhost:8080/tv/mobland-247718</loc>
     <lastmod>2025-03-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -1011,17 +981,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/nobody-wants-this-250923</loc>
-    <lastmod>2024-09-26</lastmod>
+    <loc>http://localhost:8080/tv/natural-high-231620</loc>
+    <lastmod>2023-08-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/1RNtqMeSNNBkXqK8WPUMf72vGrt.jpg</image:loc>
-      <image:title>Nobody Wants This</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/oC2MuEWxnLVTyYw70XoK2HFf7nW.jpg</image:loc>
+      <image:title>Natural High</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/nocturne-292741</loc>
+    <loc>http://localhost:8080/tv/newborn-327266</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3i3u7KotfUXhWYGzJvauAKryFw.jpg</image:loc>
+      <image:title>NewBorn</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/nocturne-292741</loc>
     <lastmod>2026-10-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -1031,77 +1011,97 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/phony-275139</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>http://localhost:8080/tv/on-your-ground-302986</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/iCyQc8cSSHkxUHbkvzbC77owALt.jpg</image:loc>
-      <image:title>Phony</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/vpkVcAiesX8EPMnxfTKVeKDQ8aw.jpg</image:loc>
+      <image:title>On Your Ground</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/slow-horses-95480</loc>
-    <lastmod>2022-04-01</lastmod>
+    <loc>http://localhost:8080/tv/purple-dahlia-297430</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg</image:loc>
-      <image:title>Slow Horses</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/26EALpY7vBaaboL9YE9HMopp5LE.jpg</image:loc>
+      <image:title>Purple Dahlia</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/south-park-2190</loc>
-    <lastmod>1997-08-13</lastmod>
+    <loc>http://localhost:8080/tv/sacred-jewel-258862</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/k7n2EVge7G77eMr3brztRGG1fFU.jpg</image:loc>
-      <image:title>South Park</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/fOQiU9RNvQDhvkGGhAS1PsphZmL.jpg</image:loc>
+      <image:title>Sacred Jewel</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/spongebob-squarepants-387</loc>
-    <lastmod>1999-05-01</lastmod>
+    <loc>http://localhost:8080/tv/signal-64840</loc>
+    <lastmod>2016-01-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/5h0EU2lqBb03dp5vtRuUHJwqzem.jpg</image:loc>
-      <image:title>SpongeBob SquarePants</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/9icDiP3TCTade5zGO6BizxaIp1o.jpg</image:loc>
+      <image:title>Signal</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-fall-of-el-mayo-338689</loc>
-    <lastmod>2026-10-29</lastmod>
+    <loc>http://localhost:8080/tv/tantara-256726</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/zp5lT15wR0cfCYcR12DXcVNsrnh.jpg</image:loc>
-      <image:title>The Fall of El Mayo</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/63basY5kmrmqYRsgV2K6WToZdnl.jpg</image:loc>
+      <image:title>Tantara</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-gift-of-deceit-334700</loc>
-    <lastmod>2026-10-28</lastmod>
+    <loc>http://localhost:8080/tv/the-are-murders-224021</loc>
+    <lastmod>2025-02-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/mAfYj5ZtR2V5ad6uham1PwAh0mc.jpg</image:loc>
-      <image:title>The Gift of Deceit</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/9hUh2yK71us4uO3cKeDq9ONu69.jpg</image:loc>
+      <image:title>The Åre Murders</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-lament-of-autumn-304452</loc>
-    <lastmod>2026-10-12</lastmod>
+    <loc>http://localhost:8080/tv/the-body-291507</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/mwVscAJp4yyN8PBC1jJmOn4wy4Z.jpg</image:loc>
-      <image:title>The Lament of Autumn</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg</image:loc>
+      <image:title>The Body</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-lord-of-the-rings-the-rings-of-power-84773</loc>
+    <loc>http://localhost:8080/tv/the-gilded-age-81723</loc>
+    <lastmod>2022-01-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tdsuFe0JVLqjxfptElRA9YFJcUE.jpg</image:loc>
+      <image:title>The Gilded Age</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/the-institute-253372</loc>
+    <lastmod>2025-07-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/4MwXkOAMd9ObxdacasPFM32n9dZ.jpg</image:loc>
+      <image:title>The Institute</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/the-lord-of-the-rings-the-rings-of-power-84773</loc>
     <lastmod>2022-09-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -1111,17 +1111,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-perfect-lie-307478</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/tv/the-pitt-250307</loc>
+    <lastmod>2025-01-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/thXJkiBByDitV7iFSv1hU1sg7ij.jpg</image:loc>
-      <image:title>The Perfect Lie</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg</image:loc>
+      <image:title>The Pitt</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-simpsons-456</loc>
+    <loc>http://localhost:8080/tv/the-simpsons-456</loc>
     <lastmod>1989-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -1131,37 +1131,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/the-terminal-list-120911</loc>
-    <lastmod>2022-06-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/xyFAzP7RKK8cARCSalIZ9A9T0jV.jpg</image:loc>
-      <image:title>The Terminal List</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/tigers-sniff-the-rose-286171</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/5OuUPWLwr5JKLZBhzF7antNWdvY.jpg</image:loc>
-      <image:title>Tigers Sniff the Rose</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/tulsa-king-153312</loc>
+    <loc>http://localhost:8080/tv/tulsa-king-153312</loc>
     <lastmod>2022-11-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/rOYLWCdAifpUtPlTf1WHxyaxeMt.jpg</image:loc>
+      <image:loc>https://image.tmdb.org/t/p/w780/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg</image:loc>
       <image:title>Tulsa King</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/visionquest-213375</loc>
+    <loc>http://localhost:8080/tv/us-in-wonderland-294484</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mkWgTOVB5WUNMoLnhdtvaTrOnP7.jpg</image:loc>
+      <image:title>Us in Wonderland</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:8080/tv/visionquest-213375</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -1171,33 +1161,13 @@
     </image:image>
   </url>
   <url>
-    <loc>https://manyflix.example/tv/war-298852</loc>
-    <lastmod>2026-10-02</lastmod>
+    <loc>http://localhost:8080/tv/yellowjackets-117488</loc>
+    <lastmod>2021-11-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/AtCR5LMuvwepTi1kipKq878Rbuq.jpg</image:loc>
-      <image:title>WAR</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/where-the-mask-ends-300146</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/cE9Og0lCCRCP2RArarzJXmu6xEB.jpg</image:loc>
-      <image:title>Where the Mask Ends</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://manyflix.example/tv/yaga-314360</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/kp8xgZ8SrikHQrPn2lC3hb50KD5.jpg</image:loc>
-      <image:title>YAGA</image:title>
+      <image:loc>https://image.tmdb.org/t/p/w780/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg</image:loc>
+      <image:title>Yellowjackets</image:title>
     </image:image>
   </url>
 </urlset>

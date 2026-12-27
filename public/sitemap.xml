@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://manyflix.example/sitemaps/static.xml</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/sitemaps/static.xml</loc>
+    <lastmod>2026-12-27</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://manyflix.example/sitemaps/movies.xml</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/sitemaps/movies.xml</loc>
+    <lastmod>2026-12-27</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://manyflix.example/sitemaps/tv.xml</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/sitemaps/tv.xml</loc>
+    <lastmod>2026-12-27</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://manyflix.example/sitemaps/anime.xml</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/sitemaps/anime.xml</loc>
+    <lastmod>2026-12-27</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://manyflix.example/sitemaps/trending.xml</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>http://localhost:8080/sitemaps/trending.xml</loc>
+    <lastmod>2026-12-27</lastmod>
   </sitemap>
 </sitemapindex>
