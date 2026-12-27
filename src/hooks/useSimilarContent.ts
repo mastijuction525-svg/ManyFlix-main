@@ -4,7 +4,14 @@ import { useMoviesByGenre, useTVShowsByGenre, usePopularMovies, usePopularTVShow
 
 // Hook to get similar content based on genres
 export const useSimilarContent = (item: Movie | TVShow | null, mediaType: 'movie' | 'tv') => {
-  const genres = item?.genre_ids || [];
+  // List payloads expose `genre_ids`; detail payloads expose `genres: { id }[]`.
+  const detailGenres = (item as { genres?: Array<{ id: number }> } | null)?.genres;
+  const genres: number[] =
+    item?.genre_ids && item.genre_ids.length > 0
+      ? item.genre_ids
+      : Array.isArray(detailGenres)
+        ? detailGenres.map((g) => g.id)
+        : [];
   const primaryGenre = genres[0] || 28; // Default to Action genre if no genre
   
   // ALWAYS call all hooks with the same parameters to maintain hook stability

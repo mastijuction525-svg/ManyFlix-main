@@ -19,6 +19,10 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: `New & Popular — ${SITE_NAME}`,
     description: `Discover new releases and popular movies and TV shows streaming free on ${SITE_NAME}.`,
   },
+  '/discover': {
+    title: `Discover Movies, TV Shows & Anime — ${SITE_NAME}`,
+    description: `Filter thousands of movies, TV shows and anime by genre, year, rating and language on ${SITE_NAME}.`,
+  },
   '/my-list': {
     title: `My List — ${SITE_NAME}`,
     description: `Your personal watchlist on ${SITE_NAME}. Save movies and series to watch later.`,

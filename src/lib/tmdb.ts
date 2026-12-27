@@ -76,6 +76,20 @@ export interface Genre {
   name: string;
 }
 
+export interface CastMember {
+  id: number;
+  name: string;
+  character?: string;
+  job?: string;
+  profile_path: string | null;
+  order?: number;
+}
+
+export interface Credits {
+  cast?: CastMember[];
+  crew?: CastMember[];
+}
+
 export interface MovieDetails extends Movie {
   genres: Genre[];
   runtime: number;
@@ -88,6 +102,7 @@ export interface MovieDetails extends Movie {
     name: string;
     logo_path: string;
   }>;
+  credits?: Credits;
   videos?: {
     results: Array<{
       id: string;
@@ -113,6 +128,8 @@ export interface TVShowDetails extends TVShow {
     season_number: number;
     episode_count: number;
   }>;
+  credits?: Credits;
+  created_by?: Array<{ id: number; name: string; profile_path?: string | null }>;
   videos?: {
     results: Array<{
       id: string;
@@ -324,6 +341,171 @@ export interface Episode {
  * Fetch a mixed list of random movies and TV shows (up to `count`).
  * It fetches popular movies and TV shows, merges them and returns a random selection.
  */
+/* ──────────────────────────────────────────────────────────────────────────
+   Discover + region helpers (used by /discover, homepage Top 10 India)
+   ────────────────────────────────────────────────────────────────────────── */
+
+export type DiscoverMediaType = 'movie' | 'tv' | 'anime' | 'all';
+export type DiscoverSort = 'popularity' | 'rating' | 'newest' | 'votes';
+
+export interface DiscoverFilters {
+  type: DiscoverMediaType;
+  genreIds: number[];
+  /** '2025' | '2020s' | '2010s' | '2000s' | '1990s' | '' */
+  year: string;
+  /** 0 = any rating */
+  minRating: number;
+  /** ISO 639-1 code, '' = any */
+  language: string;
+  sort: DiscoverSort;
+  page: number;
+}
+
+export interface DiscoverPageResult {
+  page: number;
+  results: (Movie | TVShow)[];
+  total_pages: number;
+  total_results: number;
+}
+
+const SORT_MAP: Record<DiscoverSort, string> = {
+  popularity: 'popularity.desc',
+  rating: 'vote_average.desc',
+  newest: 'primary_release_date.desc',
+  votes: 'vote_count.desc',
+};
+
+const mapYearParams = (year: string, mediaType: 'movie' | 'tv') => {
+  if (!year) return {};
+  const decade = year.match(/^(\d{4})s$/);
+  if (decade) {
+    const start = Number(decade[1]);
+    const end = start + 9;
+    const from = mediaType === 'movie' ? 'primary_release_date.gte' : 'first_air_date.gte';
+    const to = mediaType === 'movie' ? 'primary_release_date.lte' : 'first_air_date.lte';
+    return { [from]: `${start}-01-01`, [to]: `${end}-12-31` };
+  }
+  if (mediaType === 'movie') return { primary_release_year: year };
+  return { first_air_date_year: year };
+};
+
+const buildDiscoverParams = (
+  filters: Omit<DiscoverFilters, 'page'>,
+  targetType: 'movie' | 'tv',
+  page: number
+) => {
+  const params: Record<string, string | number | boolean> = {
+    page,
+    include_adult: false,
+    sort_by: SORT_MAP[filters.sort],
+    'vote_count.gte': filters.sort === 'rating' || filters.minRating > 0 ? 200 : 30,
+    ...mapYearParams(filters.year, targetType),
+  };
+
+  const genreIds = [...filters.genreIds];
+  if (filters.type === 'anime' && targetType === 'tv' && !genreIds.includes(16)) {
+    genreIds.push(16);
+  }
+  if (genreIds.length) params.with_genres = genreIds.join(',');
+
+  if (filters.minRating > 0) params['vote_average.gte'] = filters.minRating;
+
+  const language = filters.type === 'anime' ? filters.language || 'ja' : filters.language;
+  if (language) params.with_original_language = language;
+
+  if (targetType === 'tv' && filters.sort === 'newest') {
+    params.sort_by = 'first_air_date.desc';
+  }
+
+  return params;
+};
+
+export const discoverMedia = async (
+  filters: Omit<DiscoverFilters, 'page'> & { page?: number }
+): Promise<DiscoverPageResult> => {
+  const page = filters.page ?? 1;
+  const fetchMovie = async (): Promise<DiscoverPageResult> => {
+    const { data } = await tmdbApi.get('/discover/movie', {
+      params: buildDiscoverParams(filters, 'movie', page),
+    });
+    return {
+      page: data.page ?? page,
+      results: data.results ?? [],
+      total_pages: data.total_pages ?? 1,
+      total_results: data.total_results ?? 0,
+    };
+  };
+  const fetchTV = async (): Promise<DiscoverPageResult> => {
+    const { data } = await tmdbApi.get('/discover/tv', {
+      params: buildDiscoverParams(filters, 'tv', page),
+    });
+    return {
+      page: data.page ?? page,
+      results: (data.results ?? []).map((show: TVShow) => ({ ...show, media_type: 'tv' as const })),
+      total_pages: data.total_pages ?? 1,
+      total_results: data.total_results ?? 0,
+    };
+  };
+
+  if (filters.type === 'movie') return fetchMovie();
+  if (filters.type === 'tv' || filters.type === 'anime') return fetchTV();
+
+  const [movies, tv] = await Promise.all([fetchMovie(), fetchTV()]);
+  const merged: (Movie | TVShow)[] = [];
+  const max = Math.max(movies.results.length, tv.results.length);
+  for (let i = 0; i < max; i += 1) {
+    if (movies.results[i]) merged.push({ ...(movies.results[i] as Movie), media_type: 'movie' } as Movie);
+    if (tv.results[i]) merged.push(tv.results[i]);
+  }
+  return {
+    page,
+    results: merged,
+    total_pages: Math.max(movies.total_pages, tv.total_pages),
+    total_results: movies.total_results + tv.total_results,
+  };
+};
+
+/** Top 10 titles trending in India today (popular Indian movies + series). */
+export const getTop10InIndia = async (): Promise<(Movie | TVShow)[]> => {
+  const [moviesResp, tvResp] = await Promise.all([
+    tmdbApi.get('/discover/movie', {
+      params: {
+        region: 'IN',
+        sort_by: 'popularity.desc',
+        include_adult: false,
+        'vote_count.gte': 20,
+        page: 1,
+      },
+    }),
+    tmdbApi.get('/discover/tv', {
+      params: {
+        with_origin_country: 'IN',
+        sort_by: 'popularity.desc',
+        include_adult: false,
+        'vote_count.gte': 5,
+        page: 1,
+      },
+    }),
+  ]);
+
+  const movies: (Movie | TVShow)[] = (moviesResp.data.results ?? []).map((m: Movie) => ({
+    ...m,
+    media_type: 'movie' as const,
+  }));
+  const shows: (Movie | TVShow)[] = (tvResp.data.results ?? []).map((t: TVShow) => ({
+    ...t,
+    media_type: 'tv' as const,
+  }));
+
+  const merged: (Movie | TVShow)[] = [];
+  const max = Math.max(movies.length, shows.length);
+  for (let i = 0; i < max && merged.length < 10; i += 1) {
+    if (movies[i]) merged.push(movies[i]);
+    if (shows[i] && merged.length < 10) merged.push(shows[i]);
+  }
+  return merged.slice(0, 10);
+};
+
 export const getRandomItems = async (count: number = 6) => {
   try {
     const [moviesResp, tvResp] = await Promise.all([

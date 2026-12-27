@@ -271,6 +271,7 @@ const STATIC_PAGES = [
   { path: '/movies', priority: '0.95', changefreq: 'daily' },
   { path: '/tv-shows', priority: '0.95', changefreq: 'daily' },
   { path: '/new-popular', priority: '0.9', changefreq: 'daily' },
+  { path: '/discover', priority: '0.92', changefreq: 'daily' },
   { path: '/trending', priority: '0.9', changefreq: 'daily' },
   { path: '/top-rated', priority: '0.9', changefreq: 'daily' },
   { path: '/comedy-movies', priority: '0.88', changefreq: 'daily' },

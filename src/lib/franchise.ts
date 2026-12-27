@@ -15,7 +15,8 @@ export interface FranchiseCollectionTMDBItem {
 }
 
 export interface FranchiseCollectionMovie {
-  title: string;
+  title?: string;
+  name?: string;
   tmdb: FranchiseCollectionTMDBItem;
 }
 
@@ -49,12 +50,15 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 
+const franchiseEntries = franchiseData.franchises as unknown as FranchiseCollectionEntry[];
+
 const toMovie = (item: FranchiseCollectionMovie): Movie => {
   const tmdb = item.tmdb;
+  const title = item.title || item.name || tmdb.original_title || 'Untitled';
   return {
     id: tmdb.id,
-    title: item.title,
-    overview: tmdb.overview || item.title,
+    title,
+    overview: tmdb.overview || title,
     poster_path: tmdb.poster_path || '/placeholder.svg',
     backdrop_path: tmdb.backdrop_path || tmdb.poster_path || '/placeholder.svg',
     release_date: tmdb.release_date || tmdb.first_air_date || '',
@@ -62,7 +66,7 @@ const toMovie = (item: FranchiseCollectionMovie): Movie => {
     genre_ids: [12],
     adult: false,
     original_language: 'en',
-    original_title: tmdb.original_title || item.title,
+    original_title: tmdb.original_title || title,
     popularity: tmdb.popularity ?? 0,
     video: false,
     vote_count: Math.max(0, Math.round((tmdb.vote_average ?? 0) * 100)),
@@ -71,10 +75,11 @@ const toMovie = (item: FranchiseCollectionMovie): Movie => {
 
 const toTVShow = (item: FranchiseCollectionMovie): TVShow => {
   const tmdb = item.tmdb;
+  const title = item.title || item.name || tmdb.original_name || 'Untitled';
   return {
     id: tmdb.id,
-    name: item.title,
-    overview: tmdb.overview || item.title,
+    name: title,
+    overview: tmdb.overview || title,
     poster_path: tmdb.poster_path || '/placeholder.svg',
     backdrop_path: tmdb.backdrop_path || tmdb.poster_path || '/placeholder.svg',
     first_air_date: tmdb.first_air_date || tmdb.release_date || '',
@@ -82,17 +87,18 @@ const toTVShow = (item: FranchiseCollectionMovie): TVShow => {
     genre_ids: [10765],
     origin_country: ['US'],
     original_language: 'en',
-    original_name: tmdb.original_name || item.title,
+    original_name: tmdb.original_name || title,
     popularity: tmdb.popularity ?? 0,
     vote_count: Math.max(0, Math.round((tmdb.vote_average ?? 0) * 100)),
   };
 };
 
 export const getFranchiseCollectionCards = (): FranchiseDisplayItem[] => {
-  return [...franchiseData.franchises]
+  return [...franchiseEntries]
     .sort((a, b) => a.rank - b.rank)
     .map((franchise) => {
-      const firstItem = franchise.movies[0]?.tmdb ?? franchise.tv_series?.[0]?.tmdb;
+      const firstItem = (franchise.movies[0]?.tmdb ??
+        franchise.tv_series?.[0]?.tmdb) as FranchiseCollectionTMDBItem | undefined;
       const poster = firstItem?.poster_path || firstItem?.backdrop_path || '/placeholder.svg';
       const backdrop = firstItem?.backdrop_path || firstItem?.poster_path || poster;
       const releaseDate = firstItem?.release_date || firstItem?.first_air_date || '';
@@ -121,7 +127,7 @@ export const getFranchiseCollectionCards = (): FranchiseDisplayItem[] => {
 };
 
 export const getFranchiseCollectionBySlug = (slug: string): FranchiseCollectionDetail => {
-  const franchise = franchiseData.franchises.find(
+  const franchise = franchiseEntries.find(
     (entry) => slugify(entry.name) === slug.toLowerCase()
   );
 

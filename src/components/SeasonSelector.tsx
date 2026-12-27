@@ -65,7 +65,7 @@ export const SeasonSelector = ({ seasons, selectedSeason, onSeasonChange }: Seas
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="flex items-center gap-2 bg-muted/50 border-border/50 hover:bg-muted"
+          className="flex h-10 items-center gap-2 rounded-full border-white/12 bg-white/[0.05] text-sm font-semibold text-white hover:border-white/25 hover:bg-white/[0.1] hover:text-white"
         >
           <span className="font-medium">
             {currentSeason?.name || `Season ${selectedSeason}`}

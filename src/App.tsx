@@ -18,6 +18,7 @@ const TVShows = lazy(() => import("./pages/TVShows"));
 const NewAndPopular = lazy(() => import("./pages/NewAndPopular"));
 const MyList = lazy(() => import("./pages/MyList"));
 const Search = lazy(() => import("./pages/Search"));
+const Discover = lazy(() => import("./pages/Discover"));
 const Disclaimer = lazy(() => import("./pages/Disclaimer"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -29,8 +30,19 @@ const ManyFlixWrapped = lazy(() => import("./pages/ManyFlixWrapped"));
 
 // Loading component for route transitions
 const RouteLoader = () => (
-  <div className="fixed inset-0 bg-black flex items-center justify-center z-50">
-    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600"></div>
+  <div
+    role="status"
+    aria-label="Loading page"
+    className="fixed inset-0 z-50 flex items-center justify-center bg-[#08090C]"
+  >
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(242,48,75,0.14),transparent_60%)]"
+    />
+    <div className="relative flex flex-col items-center gap-4">
+      <img src="/manyflix-mark.svg" alt="" className="h-9 w-9 object-contain" />
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-white/15 border-t-[#F2304B]" />
+    </div>
   </div>
 );
 
@@ -53,6 +65,7 @@ const App = () => (
                 <Route path="/new-popular" element={<NewAndPopular />} />
                 <Route path="/my-list" element={<MyList />} />
                 <Route path="/search" element={<Search />} />
+                <Route path="/discover" element={<Discover />} />
                 <Route path="/ai-search" element={<AiSearchMobilePage />} />
                 <Route path="/wrapped" element={<ManyFlixWrapped />} />
                 <Route path="/disclaimer" element={<Disclaimer />} />

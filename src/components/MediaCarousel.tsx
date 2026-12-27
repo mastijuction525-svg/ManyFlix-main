@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, memo, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { OptimizedMediaCard } from './OptimizedMediaCard';
 import { Movie, TVShow } from '@/lib/tmdb';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -12,30 +13,52 @@ interface MediaCarouselProps {
   onPlay: (item: Movie | TVShow, mediaType: 'movie' | 'tv') => void;
   onMoreInfo: (item: Movie | TVShow, mediaType: 'movie' | 'tv') => void;
   isLoading?: boolean;
+  /** Optional small label above the heading */
+  eyebrow?: string;
+  /** Optional supporting line under the heading */
+  subtitle?: string;
+  /** Optional “View all” destination */
+  viewAllTo?: string;
 }
 
+const CARD_WIDTH =
+  'w-[132px] min-[420px]:w-[146px] sm:w-[160px] md:w-[170px] lg:w-[182px] xl:w-[194px] 2xl:w-[204px]';
+
 export const MediaCarousel = memo(
-  ({ title, items, onPlay, onMoreInfo, isLoading = false }: MediaCarouselProps) => {
+  ({
+    title,
+    items,
+    onPlay,
+    onMoreInfo,
+    isLoading = false,
+    eyebrow,
+    subtitle,
+    viewAllTo,
+  }: MediaCarouselProps) => {
     const [scrollPosition, setScrollPosition] = useState(0);
     const [maxScroll, setMaxScroll] = useState(0);
     const [isScrolling, setIsScrolling] = useState(false);
-    const [isRowHovered, setIsRowHovered] = useState(false);
     const carouselRef = useRef<HTMLDivElement>(null);
     const isMobile = useIsMobile();
-    const { showCarouselControls, isTV } = useDevice();
+    const { showCarouselControls } = useDevice();
+    const ctrlOpacity = carouselControlOpacity(showCarouselControls);
 
-    // Measure max scroll on mount + resize
     useEffect(() => {
+      const el = carouselRef.current;
       const measure = () => {
-        if (!carouselRef.current) return;
-        setMaxScroll(
-          carouselRef.current.scrollWidth - carouselRef.current.clientWidth
-        );
+        if (!el) return;
+        setMaxScroll(Math.max(0, el.scrollWidth - el.clientWidth));
+        setScrollPosition(el.scrollLeft);
       };
       measure();
+      const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+      if (el && observer) observer.observe(el);
       window.addEventListener('resize', measure);
-      return () => window.removeEventListener('resize', measure);
-    }, [items]);
+      return () => {
+        observer?.disconnect();
+        window.removeEventListener('resize', measure);
+      };
+    }, [items, isLoading]);
 
     const canScrollLeft = scrollPosition > 2;
     const canScrollRight = scrollPosition < maxScroll - 2;
@@ -44,200 +67,160 @@ export const MediaCarousel = memo(
       (direction: 'left' | 'right') => {
         if (!carouselRef.current || isScrolling) return;
         setIsScrolling(true);
-        const scrollAmount = carouselRef.current.clientWidth * 0.85;
-        const newPosition =
-          direction === 'left'
-            ? Math.max(0, scrollPosition - scrollAmount)
-            : Math.min(maxScroll, scrollPosition + scrollAmount);
-
-        carouselRef.current.scrollTo({ left: newPosition, behavior: 'smooth' });
-
-        setTimeout(() => {
+        const el = carouselRef.current;
+        const amount = el.clientWidth * 0.82;
+        const target = direction === 'left'
+          ? Math.max(0, el.scrollLeft - amount)
+          : Math.min(el.scrollWidth - el.clientWidth, el.scrollLeft + amount);
+        el.scrollTo({ left: target, behavior: 'smooth' });
+        window.setTimeout(() => {
           setIsScrolling(false);
-          if (carouselRef.current) {
-            setScrollPosition(carouselRef.current.scrollLeft);
-          }
-        }, 500);
+          if (carouselRef.current) setScrollPosition(carouselRef.current.scrollLeft);
+        }, 420);
       },
-      [scrollPosition, maxScroll, isScrolling]
+      [isScrolling]
     );
 
     const { handleKeyDown } = useCarouselKeyboard(carouselRef, scroll);
 
-    // ── Loading skeleton ──────────────────────────────────────────────────────
+    const header = (
+      <div className="mb-4 flex items-end justify-between gap-4 sm:mb-5">
+        <div className="min-w-0">
+          {eyebrow && (
+            <p className="eyebrow mb-1.5 !text-[10px] text-cinema-red">{eyebrow}</p>
+          )}
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="hidden h-5 w-1 rounded-full bg-gradient-to-b from-[#FF5468] to-[#B0122C] sm:block" />
+            <h2 className="section-heading truncate">{title}</h2>
+          </div>
+          {subtitle && (
+            <p className="mt-1.5 line-clamp-1 text-[12.5px] text-white/45 sm:text-[13px]">{subtitle}</p>
+          )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          {viewAllTo && (
+            <Link
+              to={viewAllTo}
+              className="group inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-white/60 transition-colors hover:text-white"
+            >
+              <span className="hidden sm:inline">View all</span>
+              <span className="sm:hidden">All</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
+          )}
+          {!isMobile && (
+            <div className={`items-center gap-1.5 ${ctrlOpacity} hidden sm:flex`}>
+              <button
+                type="button"
+                onClick={() => scroll('left')}
+                disabled={!canScrollLeft || isScrolling}
+                aria-label={`Scroll ${title} left`}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/80 transition-all hover:border-white/25 hover:bg-white/10 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scroll('right')}
+                disabled={!canScrollRight || isScrolling}
+                aria-label={`Scroll ${title} right`}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/80 transition-all hover:border-white/25 hover:bg-white/10 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+
     if (isLoading) {
       return (
-        <div className="px-4 sm:px-6 lg:px-[60px] mb-8">
-          {/* Title skeleton */}
-          <div className="w-44 h-5 bg-white/10 rounded animate-pulse mb-3" />
-          <div className="flex gap-2 sm:gap-[0.5vw]">
+        <section className="shell py-5 sm:py-6" aria-busy="true" aria-label={`${title} loading`}>
+          <div className="mb-5 flex items-end justify-between">
+            <div>
+              <div className="skeleton h-6 w-48" />
+              <div className="skeleton mt-2.5 h-3 w-64" />
+            </div>
+            <div className="skeleton hidden h-9 w-20 rounded-full sm:block" />
+          </div>
+          <div className="flex gap-3 overflow-hidden">
             {Array.from({ length: 7 }).map((_, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 rounded-[4px] bg-[#1a1a1a] animate-pulse"
-                style={{
-                  width: 'clamp(100px, 13vw, 210px)',
-                  aspectRatio: '2/3',
-                  animationDelay: `${i * 80}ms`,
-                }}
-              />
+              <div key={i} className={`${CARD_WIDTH} flex-shrink-0`}>
+                <div className="skeleton aspect-[2/3] !rounded-2xl" />
+              </div>
             ))}
           </div>
-        </div>
+        </section>
       );
     }
 
     if (!items.length) return null;
 
     return (
-      <div
-        className="relative mb-[2.5vw] px-0"
-        onMouseEnter={() => setIsRowHovered(true)}
-        onMouseLeave={() => setIsRowHovered(false)}
-      >
-        {/* ── Row title ──────────────────────────────────────────────────── */}
-        <div className="px-4 sm:px-6 lg:px-[60px] mb-2 flex items-center gap-2 group/title">
-          <h2
-            className="text-white font-bold text-[0.9rem] sm:text-[1rem] lg:text-[1.1rem] tracking-wide select-none"
-            style={{ fontFamily: "'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" }}
-          >
-            {title}
-          </h2>
-          {/* "Explore All" appears on row hover — Netflix style */}
-          <span
-            className={`flex items-center gap-0.5 text-[0.7rem] font-semibold text-[#54b9c5] tracking-wider uppercase transition-all duration-300 cursor-pointer whitespace-nowrap
-              ${isRowHovered && !isMobile ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 pointer-events-none'}`}
-          >
-            Explore All
-            <ChevronRight className="h-3 w-3 mt-[1px]" />
-          </span>
-        </div>
+      <section className="shell py-5 sm:py-6" aria-label={title}>
+        {header}
 
-        {/* ── Track + arrows ─────────────────────────────────────────────── */}
-        <div className="relative overflow-visible">
-          {/* Left gradient + arrow */}
-          <div
-            className={`absolute left-0 top-0 bottom-0 z-20 flex items-center
-              transition-opacity duration-300
-              ${canScrollLeft && !isMobile ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-          >
-            {/* Edge fade */}
-            <div className="absolute inset-0 w-[60px] bg-gradient-to-r from-black via-black/60 to-transparent pointer-events-none" />
-            {/* Arrow button */}
-            <button
-              onClick={() => scroll('left')}
-              disabled={isScrolling}
-              aria-label={`Scroll ${title} left`}
-              className="relative z-10 flex items-center justify-center
-                w-[40px] h-full
-                text-white transition-transform duration-200
-                hover:scale-110 disabled:opacity-40 disabled:cursor-not-allowed
-                focus:outline-none"
-            >
-              <ChevronLeft className="h-7 w-7 sm:h-9 sm:w-9 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]" strokeWidth={2.5} />
-            </button>
-          </div>
-
-          {/* Right gradient + arrow */}
-          <div
-            className={`absolute right-0 top-0 bottom-0 z-20 flex items-center justify-end
-              transition-opacity duration-300
-              ${canScrollRight && !isMobile ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-          >
-            <div className="absolute inset-0 w-[60px] ml-auto bg-gradient-to-l from-black via-black/60 to-transparent pointer-events-none" />
-            <button
-              onClick={() => scroll('right')}
-              disabled={isScrolling}
-              aria-label={`Scroll ${title} right`}
-              className="relative z-10 flex items-center justify-center
-                w-[40px] h-full
-                text-white transition-transform duration-200
-                hover:scale-110 disabled:opacity-40 disabled:cursor-not-allowed
-                focus:outline-none"
-            >
-              <ChevronRight className="h-7 w-7 sm:h-9 sm:w-9 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]" strokeWidth={2.5} />
-            </button>
-          </div>
-
-          {/* ── Scrollable track ─────────────────────────────────────────── */}
+        <div className="relative">
           <div
             ref={carouselRef}
             role="region"
-            aria-label={title}
+            aria-label={`${title} carousel`}
             tabIndex={0}
             onKeyDown={handleKeyDown}
             onScroll={(e) => {
               if (!isScrolling) setScrollPosition(e.currentTarget.scrollLeft);
             }}
-            className={`
-              flex gap-[0.35vw] sm:gap-[0.4vw]
-              overflow-x-scroll scroll-container outline-none
-              px-4 sm:px-6 lg:px-[60px]
-              pb-[2vw]
-              /* Give the row extra vertical padding so
-                 scaled-up cards don't clip at top/bottom */
-              pt-[0.5vw]
-              /* Prevent vertical overflow from clipping hover-scale */
-              overflow-y-visible
-            `}
-            /* Netflix uses a slight negative-margin trick so the
-               first/last card aligns with the page gutter */
+            className="scroll-container -mx-1 flex gap-2.5 px-1 py-3 sm:gap-3.5"
             style={{ scrollbarWidth: 'none' }}
           >
-            {items.map((item, index) => (
+            {items.map((item) => (
               <div
-                key={item.id}
-                className="relative z-0 flex-shrink-0 scroll-snap-align-start hover:z-[100]"
-                style={{
-                  width: 'clamp(100px, 13vw, 210px)',
-                  // Staggered fade-in on first paint
-                  animation: `netflixFadeIn 0.4s ease forwards`,
-                  animationDelay: `${Math.min(index * 40, 400)}ms`,
-                  opacity: 0,
-                }}
+                key={`${'title' in item ? 'movie' : 'tv'}-${item.id}`}
+                className={`carousel-item relative flex-shrink-0 scroll-snap-align-start ${CARD_WIDTH}`}
               >
-                <OptimizedMediaCard
-                  item={item}
-                  onPlay={onPlay}
-                  onMoreInfo={onMoreInfo}
-                />
+                <OptimizedMediaCard item={item} onPlay={onPlay} onMoreInfo={onMoreInfo} />
               </div>
             ))}
           </div>
+
+          {/* Edge fades hint that the row continues */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#08090C] to-transparent transition-opacity duration-300 ${
+              canScrollRight ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         </div>
 
-        {/* ── Progress dots (mobile only) ────────────────────────────────── */}
+        {/* Mobile scroll position */}
         {isMobile && maxScroll > 0 && (
-          <div className="flex justify-center gap-1 mt-1">
-            {Array.from({ length: Math.ceil(maxScroll / 200) + 1 }).map((_, i) => {
-              const segW = maxScroll / (Math.ceil(maxScroll / 200));
-              const active = Math.round(scrollPosition / segW) === i;
+          <div className="mt-2 flex justify-center gap-1.5">
+            {Array.from({ length: Math.min(6, Math.ceil(maxScroll / 240) + 1) }).map((_, i, arr) => {
+              const ratio = maxScroll > 0 ? scrollPosition / maxScroll : 0;
+              const activeIndex = Math.round(ratio * (arr.length - 1));
               return (
-                <div
+                <span
                   key={i}
-                  className={`rounded-full transition-all duration-300 ${
-                    active ? 'w-4 h-1 bg-white' : 'w-1 h-1 bg-white/30'
+                  className={`h-1 rounded-full transition-all duration-300 ${
+                    i === activeIndex ? 'w-5 bg-cinema-red' : 'w-1.5 bg-white/20'
                   }`}
                 />
               );
             })}
           </div>
         )}
-
-        {/* Keyframe for staggered card reveal */}
-        <style>{`
-          @keyframes netflixFadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to   { opacity: 1; transform: translateY(0); }
-          }
-        `}</style>
-      </div>
+      </section>
     );
   },
   (prev, next) =>
     prev.items.length === next.items.length &&
     prev.isLoading === next.isLoading &&
     prev.title === next.title &&
+    prev.subtitle === next.subtitle &&
+    prev.eyebrow === next.eyebrow &&
+    prev.viewAllTo === next.viewAllTo &&
     prev.items.every((item, i) => item.id === next.items[i]?.id)
 );
 

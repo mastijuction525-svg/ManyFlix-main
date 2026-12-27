@@ -347,17 +347,20 @@ export const AiSearchPanel = () => {
           type="button"
           variant="outline"
           size="sm"
-          className="hidden sm:inline-flex h-9 sm:h-10 px-3 text-xs sm:text-sm font-medium border-white/10 bg-gradient-to-r from-[#0f0f0f] via-[#151515] to-[#0b0b0b] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#54b9c5]/50 hover:shadow-[0_0_20px_rgba(84,185,197,0.16)]"
+          className="hidden h-10 rounded-full border-white/10 bg-white/[0.04] px-3.5 text-xs font-medium text-white/85 shadow-none backdrop-blur-md transition-all duration-300 hover:border-[#54b9c5]/50 hover:bg-white/[0.08] hover:text-white sm:inline-flex sm:text-[13px]"
         >
-          <img src={brandIconSrc} alt="ManyFlix" className="mr-2 h-4 w-4 rounded-sm object-contain" />
-          AI Search
+          <img src={brandIconSrc} alt="" className="mr-1.5 h-4 w-4 rounded-sm object-contain" />
+          <span className="mr-1.5">AI Search</span>
+          <span className="rounded-full border border-[#54b9c5]/30 bg-[#54b9c5]/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#7ed0d9]">
+            Beta
+          </span>
         </Button>
       </PopoverTrigger>
 
       <PopoverContent
         align="end"
         sideOffset={10}
-        className="w-[min(94vw,500px)] p-0 border border-white/10 bg-[#0b0b0b]/95 backdrop-blur-xl shadow-[0_20px_80px_rgba(0,0,0,0.45)]"
+        className="w-[min(94vw,500px)] overflow-hidden rounded-2xl border border-white/10 bg-[#0C0F15]/95 p-0 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] backdrop-blur-2xl"
       >
         <motion.div
           initial={false}
@@ -440,7 +443,7 @@ export const AiSearchPanel = () => {
               <motion.div
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/12 to-white/5 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-3.5 w-3.5 text-[#54b9c5]" />
@@ -483,7 +486,7 @@ export const AiSearchPanel = () => {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/12 to-white/5 p-4 text-center text-sm text-white/70"
+              className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-4 text-center text-sm text-white/70"
             >
               No AI matches yet for “{query}”. Try a broader prompt.
             </motion.div>

@@ -15,6 +15,11 @@ import {
   getTVShowSeasonDetails,
   getGenres,
   getNetflixMovies,
+  getTopRated,
+  getTop10InIndia,
+  discoverMedia,
+  DiscoverFilters,
+  DiscoverPageResult,
   Movie,
   TVShow,
   MovieDetails,
@@ -122,12 +127,62 @@ const fetchAiRecommendedContent = async (endpoint: 'movies' | 'series') => {
   return data.metas ?? [];
 };
 
-// Trending content hook - using discover movies for better variety
-export const useTrending = (mediaType: 'all' | 'movie' | 'tv' = 'all', timeWindow: 'day' | 'week' = 'week') => {
+// Trending content hook — live TMDB trending feed
+export const useTrending = (
+  mediaType: 'all' | 'movie' | 'tv' = 'all',
+  timeWindow: 'day' | 'week' = 'week',
+  enabled = true
+) => {
   return useQuery({
     queryKey: ['trending', mediaType, timeWindow],
-    queryFn: () => getMoviesByGenre(28), // Action movies for trending
+    queryFn: () => getTrending(mediaType, timeWindow),
+    enabled,
     select: (data) => data.results,
+  });
+};
+
+/** Top-rated movies from TMDB (canonical top rated list). */
+export const useTopRatedMoviesTMDB = (enabled = true) => {
+  return useQuery({
+    queryKey: ['topRatedMoviesTMDB'],
+    enabled,
+    queryFn: () => getTopRated('movie'),
+    select: (data) => data.results,
+  });
+};
+
+/** Top 10 titles trending in India today. */
+export const useTop10InIndia = (enabled = true) => {
+  return useQuery({
+    queryKey: ['top10InIndia'],
+    enabled,
+    staleTime: 30 * 60 * 1000,
+    queryFn: getTop10InIndia,
+  });
+};
+
+/** Infinite discover feed with filters (Discover page). */
+export const useDiscoverMedia = (
+  filters: Omit<DiscoverFilters, 'page'>,
+  enabled = true
+) => {
+  return useInfiniteQuery<DiscoverPageResult>({
+    queryKey: [
+      'discover',
+      filters.type,
+      filters.genreIds.join(','),
+      filters.year,
+      filters.minRating,
+      filters.language,
+      filters.sort,
+    ],
+    enabled,
+    initialPageParam: 1,
+    queryFn: ({ pageParam }) => discoverMedia({ ...filters, page: pageParam as number }),
+    getNextPageParam: (lastPage) =>
+      lastPage.page < lastPage.total_pages && lastPage.page < 500
+        ? lastPage.page + 1
+        : undefined,
   });
 };
 
@@ -296,7 +351,7 @@ export const useFranchiseCollectionDetail = (slug: string | undefined, enabled =
       return getFranchiseCollectionBySlug(slug);
     },
     staleTime: 24 * 60 * 60 * 1000,
-    cacheTime: 30 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
   });
 };
 

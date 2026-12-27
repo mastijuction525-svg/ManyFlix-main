@@ -1,12 +1,12 @@
 import { useState, useEffect, useMemo, useCallback, lazy, Suspense, memo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/HeroSection';
 import { MediaCarousel } from '@/components/MediaCarousel';
 import { SearchResults } from '@/components/SearchResults';
 import { MyListSection } from '@/components/MyListSection';
-// import { ContinueWatchingCarousel } from '@/components/ContinueWatchingCarousel';
+import { ContinueWatchingCarousel } from '@/components/ContinueWatchingCarousel';
 import { Top10Carousel } from '@/components/Top10Carousel';
+import { ExploreByGenre } from '@/components/ExploreByGenre';
 import { useRegisterNavbarSearch, useRegisterNavbarSearchActions } from '@/context/NavbarSearchContext';
 
 // Lazy load heavy components
@@ -24,6 +24,8 @@ import {
   usePopularMovies,
   usePopularTVShows,
   useTopRatedTVShows,
+  useTopRatedMoviesTMDB,
+  useTop10InIndia,
   useRecommendationsForItem,
   useUpcomingMovies,
   useNowPlayingMovies,
@@ -38,8 +40,7 @@ import {
   useSciFiFantasyShows,
   useIndianMovies,
 } from '@/hooks/useTMDBQuery';
-// import { useContinueWatching } from '@/hooks/useContinueWatching';
-import { deduplicateContent, filterDuplicates } from '@/utils/deduplication';
+import { deduplicateContent } from '@/utils/deduplication';
 
 const scheduleIdleWork = (cb: () => void) => {
   const w = window as Window & {
@@ -90,6 +91,17 @@ const saveRecentlyWatchedItem = (item: Movie | TVShow, mediaType: 'movie' | 'tv'
   }
 };
 
+/** Interleave two ranked lists (movies + series) into one Top Rated row. */
+const interleave = (a: (Movie | TVShow)[], b: (Movie | TVShow)[], limit = 20) => {
+  const out: (Movie | TVShow)[] = [];
+  const max = Math.max(a.length, b.length);
+  for (let i = 0; i < max && out.length < limit; i += 1) {
+    if (a[i]) out.push(a[i]);
+    if (b[i] && out.length < limit) out.push(b[i]);
+  }
+  return out;
+};
+
 const Index = memo(() => {
   const [currentSection, setCurrentSection] = useState('home');
   const [idleFeedsActive, setIdleFeedsActive] = useState(false);
@@ -102,22 +114,22 @@ const Index = memo(() => {
   const [trailerKey, setTrailerKey] = useState<string | null>(null);
   const [selectedSource, setSelectedSource] = useState<'continue-watching' | 'default'>('default');
   const [watchedContent, setWatchedContent] = useState<{ id: number; mediaType: 'movie' | 'tv'; title: string } | null>(null);
-  
-  // const { addToContinueWatching } = useContinueWatching();
 
   useEffect(() => scheduleIdleWork(() => setIdleFeedsActive(true)), []);
 
-  // Above-the-fold + dedupe sources: load immediately. Lower rows: after idle (see idleFeedsActive).
+  // Above-the-fold rows load immediately. Lower rows load after idle.
   const { data: trending = [], isLoading: isTrendingLoading } = useTrending('all', 'week');
   const { data: popularMovies = [], isLoading: isPopularMoviesLoading } = usePopularMovies();
   const { data: popularTVShows = [], isLoading: isPopularTVLoading } = usePopularTVShows();
   const { data: nowPlayingMovies = [], isLoading: isNowPlayingLoading } = useNowPlayingMovies();
   const { data: netflixMovies = [], isLoading: isNetflixMoviesLoading } = useNetflixMovies();
+  const { data: top10IndiaData = [], isLoading: isTop10IndiaLoading } = useTop10InIndia();
   const { data: franchiseCollectionMovies = [], isLoading: isFranchiseCollectionLoading } = useFranchiseCollectionCards();
   const { data: aiRecommendedMovies = [], isLoading: isAiRecommendedMoviesLoading } = useAiRecommendedMovies();
   const { data: aiRecommendedSeries = [], isLoading: isAiRecommendedSeriesLoading } = useAiRecommendedSeries();
 
   const { data: topRatedTVShows = [], isLoading: isTopRatedTVLoading } = useTopRatedTVShows(idleFeedsActive);
+  const { data: topRatedMovies = [], isLoading: isTopRatedMoviesLoading } = useTopRatedMoviesTMDB(idleFeedsActive);
   const { data: upcomingMovies = [], isLoading: isUpcomingLoading } = useUpcomingMovies(idleFeedsActive);
   const { data: actionMovies = [], isLoading: isActionLoading } = useMoviesByGenre(28, idleFeedsActive);
   const { data: indianMovies = [], isLoading: isIndianLoading } = useIndianMovies(idleFeedsActive);
@@ -134,46 +146,76 @@ const Index = memo(() => {
 
   // Search with React Query
   const { data: searchResults = [], isLoading: isSearching } = useSearch(searchQuery, searchQuery.trim().length > 0);
-  
-  // Determine if any content is loading
-  const isLoading = isTrendingLoading || isPopularMoviesLoading || isPopularTVLoading;
+
+  // Top 10 in India: live India chart with graceful fallback to Indian/Netflix catalogue
+  const top10India = useMemo(() => {
+    if (top10IndiaData.length) return top10IndiaData;
+    if (indianMovies.length) return indianMovies.slice(0, 10);
+    return netflixMovies.slice(0, 10);
+  }, [top10IndiaData, indianMovies, netflixMovies]);
+  const isTop10Loading = isTop10IndiaLoading || (top10IndiaData.length === 0 && isNetflixMoviesLoading);
+
+  // Top Rated: Top-rated movies + top-rated series interleaved
+  const topRated = useMemo(
+    () => interleave(topRatedMovies, topRatedTVShows, 20),
+    [topRatedMovies, topRatedTVShows]
+  );
+  const isTopRatedLoading = isTopRatedMoviesLoading || isTopRatedTVLoading;
+
+  // Recommended for You: real per-title recommendations when available, AI picks otherwise
+  const recommendedForYou = useMemo(
+    () =>
+      watchedContent && recommendedContent.length > 0 ? recommendedContent : aiRecommendedMovies,
+    [watchedContent, recommendedContent, aiRecommendedMovies]
+  );
+  const isRecommendedForYouLoading = watchedContent
+    ? isRecommendationsLoading
+    : isAiRecommendedMoviesLoading;
 
   // Deduplicate content across categories to prevent repetition
   const deduplicatedContent = useMemo(() => {
     const allContent = {
       trending,
-      nowPlaying: nowPlayingMovies,
+      top10India,
       popularMovies,
       popularTVShows,
-      topRatedTVShows,
+      nowPlaying: nowPlayingMovies,
+      topRated,
+      animeShows,
+      kDramaShows,
+      sciFiFantasyShows,
       upcomingMovies,
       actionMovies,
       indianMovies,
       horrorMovies,
-      animeShows,
-      kDramaShows,
-      sciFiFantasyShows,
+      recommendedForYou,
     };
 
     return deduplicateContent(allContent, [
       'trending',
-      'nowPlaying',
+      'top10India',
       'popularMovies',
       'popularTVShows',
+      'nowPlaying',
+      'topRated',
+      'animeShows',
+      'recommendedForYou',
     ]);
   }, [
     trending,
-    nowPlayingMovies,
+    top10India,
     popularMovies,
     popularTVShows,
-    topRatedTVShows,
+    nowPlayingMovies,
+    topRated,
+    animeShows,
+    kDramaShows,
+    sciFiFantasyShows,
     upcomingMovies,
     actionMovies,
     indianMovies,
     horrorMovies,
-    animeShows,
-    kDramaShows,
-    sciFiFantasyShows
+    recommendedForYou,
   ]);
 
   // Debounced search handler
@@ -185,7 +227,7 @@ const Index = memo(() => {
         setCurrentSection('home');
       }
     }, 300);
-    
+
     return () => clearTimeout(timeoutId);
   }, [searchQuery]);
 
@@ -216,16 +258,14 @@ const Index = memo(() => {
     triggerRecommendationForItem(item, mediaType);
 
     try {
-      // addToContinueWatching(item, mediaType, Math.random() * 60 + 10);
-
-      const details = mediaType === 'movie' 
+      const details = mediaType === 'movie'
         ? await getMovieDetails(item.id)
         : await getTVShowDetails(item.id);
-      
+
       const trailer = details.videos?.results.find(
         video => video.type === 'Trailer' && video.site === 'YouTube'
       );
-      
+
       if (trailer) {
         setTrailerKey(trailer.key);
         setIsTrailerOpen(true);
@@ -253,12 +293,20 @@ const Index = memo(() => {
     if (isModalOpen && selectedItem?.id === item.id) {
       return;
     }
-    
+
     setSelectedItem(item);
     setSelectedMediaType(mediaType);
     setSelectedSource(source || 'default');
     setIsModalOpen(true);
   }, [isModalOpen, selectedItem, navigate]);
+
+  /** Continue Watching: open the title modal in resume mode */
+  const handleContinueWatchingPlay = useCallback(
+    (item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
+      handleMoreInfo(item, mediaType, 'continue-watching');
+    },
+    [handleMoreInfo]
+  );
 
   const navbarSearchActions = useMemo(
     () => ({ onPlay: handlePlay, onMoreInfo: handleMoreInfo }),
@@ -290,55 +338,112 @@ const Index = memo(() => {
       );
     }
 
-    // Home section with carousels - Only render visible carousels initially
+    // Home section
     return (
       <>
         <HeroSection onPlayClick={handlePlay} onInfoClick={handleMoreInfo} />
-        
-        <div className="space-y-8 pb-16">
-          {/* Continue Watching disabled
-          <ContinueWatchingCarousel
-            onPlay={handlePlay}
-            onMoreInfo={(item, mediaType) => handleMoreInfo(item, mediaType, 'continue-watching')}
-          />
-          */}
 
-          {watchedContent && (isRecommendationsLoading || recommendedContent.length > 0) && (
-            <MediaCarousel
-              title={`More Like ${watchedContent.title}`}
-              items={recommendedContent}
-              onPlay={handlePlay}
-              onMoreInfo={handleMoreInfo}
-              isLoading={isRecommendationsLoading}
-            />
-          )}
-
+        <div className="space-y-1 pb-10 sm:space-y-2">
+          {/* 1 · Trending Now */}
           <MediaCarousel
             title="Trending Now"
+            eyebrow="What everyone is watching"
             items={deduplicatedContent.trending}
             onPlay={handlePlay}
             onMoreInfo={handleMoreInfo}
             isLoading={isTrendingLoading}
+            viewAllTo="/discover?sort=popularity"
           />
-          
+
+          {/* 2 · Continue Watching (only renders when real progress exists) */}
+          <ContinueWatchingCarousel
+            onPlay={handleContinueWatchingPlay}
+            onMoreInfo={(item, mediaType) => handleMoreInfo(item, mediaType, 'continue-watching')}
+          />
+
+          {/* 3 · Top 10 in India */}
           <Top10Carousel
-            title="Top 10 Movies in Netflix Today"
-            items={netflixMovies}
+            title="Top 10 in India"
+            items={deduplicatedContent.top10India}
             onPlay={handlePlay}
             onMoreInfo={handleMoreInfo}
-            isLoading={isNetflixMoviesLoading}
+            isLoading={isTop10Loading}
             mobileItemsToShow={3}
           />
 
-          <Top10Carousel
-            title="Top 10 Series in Netflix Today"
+          {/* 4 · Popular Movies */}
+          <MediaCarousel
+            title="Popular Movies"
+            eyebrow="Box office & fan favourites"
+            items={deduplicatedContent.popularMovies}
+            onPlay={handlePlay}
+            onMoreInfo={handleMoreInfo}
+            isLoading={isPopularMoviesLoading}
+            viewAllTo="/discover?type=movie&sort=popularity"
+          />
+
+          {/* 5 · Popular TV Shows */}
+          <MediaCarousel
+            title="Popular TV Shows"
+            eyebrow="Series worth the binge"
             items={deduplicatedContent.popularTVShows}
             onPlay={handlePlay}
             onMoreInfo={handleMoreInfo}
             isLoading={isPopularTVLoading}
-            mobileItemsToShow={3}
+            viewAllTo="/discover?type=tv&sort=popularity"
           />
 
+          {/* 6 · Recently Added */}
+          <MediaCarousel
+            title="Recently Added"
+            eyebrow="New & Popular"
+            items={deduplicatedContent.nowPlaying}
+            onPlay={handlePlay}
+            onMoreInfo={handleMoreInfo}
+            isLoading={isNowPlayingLoading}
+            viewAllTo="/new-popular"
+          />
+
+          {/* 7 · Top Rated */}
+          <MediaCarousel
+            title="Top Rated"
+            eyebrow="Critically acclaimed films & series"
+            items={deduplicatedContent.topRated}
+            onPlay={handlePlay}
+            onMoreInfo={handleMoreInfo}
+            isLoading={isTopRatedLoading}
+            viewAllTo="/discover?sort=rating"
+          />
+
+          {/* 8 · Anime Collection */}
+          <MediaCarousel
+            title="Anime Collection"
+            eyebrow="Hand-picked from Japan & beyond"
+            items={deduplicatedContent.animeShows}
+            onPlay={handlePlay}
+            onMoreInfo={handleMoreInfo}
+            isLoading={isAnimeLoading}
+            viewAllTo="/anime"
+          />
+
+          {/* 9 · Explore by Genre */}
+          <ExploreByGenre />
+
+          {/* 10 · Recommended for You */}
+          <MediaCarousel
+            title="Recommended for You"
+            eyebrow={
+              watchedContent
+                ? `Because you watched ${watchedContent.title}`
+                : 'Picked by ManyFlix AI'
+            }
+            items={deduplicatedContent.recommendedForYou}
+            onPlay={handlePlay}
+            onMoreInfo={handleMoreInfo}
+            isLoading={isRecommendedForYouLoading}
+          />
+
+          {/* ── More to explore ─────────────────────────────────────────── */}
           <MediaCarousel
             title="AI Recommended Movies"
             items={aiRecommendedMovies}
@@ -362,23 +467,7 @@ const Index = memo(() => {
             onMoreInfo={handleMoreInfo}
             isLoading={isFranchiseCollectionLoading}
           />
-          
-          <MediaCarousel
-            title="New & Popular"
-            items={deduplicatedContent.nowPlaying}
-            onPlay={handlePlay}
-            onMoreInfo={handleMoreInfo}
-            isLoading={isNowPlayingLoading}
-          />
-          
-          <MediaCarousel
-            title="Top Anime Series"
-            items={deduplicatedContent.animeShows}
-            onPlay={handlePlay}
-            onMoreInfo={handleMoreInfo}
-            isLoading={isAnimeLoading}
-          />
-          
+
           <MediaCarousel
             title="Must-Watch K-Dramas"
             items={deduplicatedContent.kDramaShows}
@@ -386,7 +475,7 @@ const Index = memo(() => {
             onMoreInfo={handleMoreInfo}
             isLoading={isKDramaLoading}
           />
-          
+
           <MediaCarousel
             title="Sci-Fi & Fantasy Series"
             items={deduplicatedContent.sciFiFantasyShows}
@@ -394,31 +483,24 @@ const Index = memo(() => {
             onMoreInfo={handleMoreInfo}
             isLoading={isSciFiFantasyLoading}
           />
-          
+
           <MediaCarousel
-            title="Top Rated TV Shows"
-            items={deduplicatedContent.topRatedTVShows}
-            onPlay={handlePlay}
-            onMoreInfo={handleMoreInfo}
-            isLoading={isTopRatedTVLoading}
-          />
-          
-          <MediaCarousel
-            title="Coming Soon - This Month & Next"
+            title="Coming Soon — This Month & Next"
             items={deduplicatedContent.upcomingMovies}
             onPlay={handlePlay}
             onMoreInfo={handleMoreInfo}
             isLoading={isUpcomingLoading}
           />
-          
+
           <MediaCarousel
             title="Action Movies"
             items={deduplicatedContent.actionMovies}
             onPlay={handlePlay}
             onMoreInfo={handleMoreInfo}
             isLoading={isActionLoading}
+            viewAllTo="/discover?type=movie&genre=28"
           />
-          
+
           <MediaCarousel
             title="Indian Cinema Hits"
             items={deduplicatedContent.indianMovies}
@@ -426,13 +508,14 @@ const Index = memo(() => {
             onMoreInfo={handleMoreInfo}
             isLoading={isIndianLoading}
           />
-          
+
           <MediaCarousel
             title="Horror Movies"
             items={deduplicatedContent.horrorMovies}
             onPlay={handlePlay}
             onMoreInfo={handleMoreInfo}
             isLoading={isHorrorLoading}
+            viewAllTo="/discover?type=movie&genre=27"
           />
         </div>
       </>
@@ -444,8 +527,10 @@ const Index = memo(() => {
     isSearching,
     deduplicatedContent,
     isTrendingLoading,
+    isTop10Loading,
     isRecommendationsLoading,
-    recommendedContent,
+    isRecommendedForYouLoading,
+    recommendedForYou,
     watchedContent,
     isNowPlayingLoading,
     isPopularTVLoading,
@@ -459,19 +544,20 @@ const Index = memo(() => {
     isAnimeLoading,
     isKDramaLoading,
     isSciFiFantasyLoading,
-    isTopRatedTVLoading,
+    isTopRatedLoading,
     isUpcomingLoading,
     isActionLoading,
     isIndianLoading,
     isHorrorLoading,
     handlePlay,
-    handleMoreInfo
+    handleMoreInfo,
+    handleContinueWatchingPlay,
   ]);
 
   return (
     <>
       {renderContent()}
-      
+
       {/* Modals - Lazy loaded */}
       <Suspense fallback={<div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div></div>}>
         {selectedItem && (
@@ -495,7 +581,7 @@ const Index = memo(() => {
             source={selectedSource}
           />
         )}
-        
+
         <TrailerModal
           isOpen={isTrailerOpen}
           onClose={() => setIsTrailerOpen(false)}

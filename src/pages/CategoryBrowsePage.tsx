@@ -1,6 +1,8 @@
 import { useMemo, useState, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Compass, Film } from 'lucide-react';
 import { SeoHead } from '@/components/SeoHead';
+import { PageHeader } from '@/components/PageHeader';
 import { MediaCarousel } from '@/components/MediaCarousel';
 import { MediaModalLazy as MediaModal } from '@/components/MediaModalLazy';
 import {
@@ -97,9 +99,12 @@ const CategoryBrowsePage = () => {
 
   if (!config) {
     return (
-      <div className="px-4 lg:px-16 py-20 text-center">
-        <h1 className="text-2xl font-bold">Category not found</h1>
-        <Link to="/browse" className="text-primary underline mt-4 inline-block">
+      <div className="shell flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-white/50">
+          <Film className="h-6 w-6" />
+        </span>
+        <h1 className="mt-5 font-display text-2xl font-extrabold text-white">Category not found</h1>
+        <Link to="/browse" className="btn-primary-cinema mt-6 !h-11 !px-6 text-sm">
           Go to Browse
         </Link>
       </div>
@@ -111,6 +116,8 @@ const CategoryBrowsePage = () => {
     { name: config.h1, path: config.path },
   ]);
 
+  const otherCategories = SEO_CATEGORY_PAGES.filter((c) => c.path !== config.path);
+
   return (
     <>
       <SeoHead
@@ -120,53 +127,95 @@ const CategoryBrowsePage = () => {
         jsonLd={jsonLd}
       />
 
-      <div className="px-4 lg:px-16 py-8">
-        <nav className="text-sm text-muted-foreground mb-4">
-          <Link to="/browse" className="hover:text-foreground">
-            Home
+      <PageHeader
+        eyebrow={`Collection · ${config.keywords.slice(0, 2).join(' & ')}`}
+        title={config.h1}
+        description={config.intro}
+        crumbs={[
+          { label: 'Home', to: '/browse' },
+          { label: config.h1 },
+        ]}
+        actions={
+          <Link to="/discover" className="btn-primary-cinema !h-11 !px-5 text-sm">
+            <Compass className="h-4 w-4" />
+            Open Discover
           </Link>
-          {' / '}
-          <span className="text-foreground">{config.h1}</span>
-        </nav>
+        }
+      />
 
-        <h1 className="text-3xl md:text-4xl font-bold mb-3">{config.h1}</h1>
-        <p className="text-muted-foreground max-w-3xl mb-6 leading-relaxed">{config.intro}</p>
-
-        <section className="prose prose-invert max-w-3xl mb-8 text-muted-foreground text-sm">
-          <p>
-            Browse {config.keywords.join(', ')} on {SITE_NAME}. Click any title for details, cast, and
-            episodes — then watch in HD.
-          </p>
-        </section>
-
+      <div className="shell pt-5 sm:pt-7">
         <MediaCarousel
           title={config.h1}
+          eyebrow="Hand-picked collection"
           items={items}
           onPlay={handlePlay}
           onMoreInfo={handleMoreInfo}
         />
 
-        <section className="mt-12 max-w-3xl space-y-4 text-muted-foreground text-sm">
-          <h2 className="text-lg font-semibold text-foreground">Explore more on ManyFlix</h2>
-          <ul className="grid sm:grid-cols-2 gap-2">
-            {SEO_CATEGORY_PAGES.filter((c) => c.path !== config.path).map((c) => (
-              <li key={c.path}>
-                <Link to={c.path} className="hover:text-primary underline underline-offset-2">
-                  {c.h1}
-                </Link>
-              </li>
+        <section className="cinema-panel mt-10 p-6 sm:p-8" aria-label={`About this collection`}>
+          <p className="eyebrow text-cinema-red">In this collection</p>
+          <h2 className="section-heading mt-2">
+            Explore {config.keywords.slice(0, 3).join(', ')} and more
+          </h2>
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-white/60">
+            Browse {config.keywords.join(', ')} on {SITE_NAME}. Click any title for details, cast,
+            and episodes — then watch in HD. Use Discover to narrow this collection by year,
+            rating, language or sort order.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {config.keywords.slice(0, 6).map((keyword) => (
+              <Link
+                key={keyword}
+                to={`/discover?type=${
+                  config.path === '/anime' || config.path === '/korean-drama' ? 'tv' : 'movie'
+                }&sort=popularity`}
+                className="chip !h-9 !px-3.5 !text-[13px]"
+              >
+                {keyword}
+              </Link>
             ))}
-            <li>
-              <Link to="/movies" className="hover:text-primary underline underline-offset-2">
+          </div>
+        </section>
+
+        <section className="mt-10 pb-6" aria-label="Explore more categories">
+          <div className="mb-4 flex items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-cinema-red">Keep browsing</p>
+              <h2 className="section-heading mt-2">Explore more on {SITE_NAME}</h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            {otherCategories.map((c) => (
+              <Link
+                key={c.path}
+                to={c.path}
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101319] px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cinema-red/40 hover:bg-[#151922]"
+              >
+                <span className="line-clamp-1 text-[13.5px] font-semibold text-white/85 transition-colors group-hover:text-white">
+                  {c.h1}
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cinema-red" />
+              </Link>
+            ))}
+            <Link
+              to="/movies"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101319] px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cinema-red/40 hover:bg-[#151922]"
+            >
+              <span className="text-[13.5px] font-semibold text-white/85 group-hover:text-white">
                 All Movies
-              </Link>
-            </li>
-            <li>
-              <Link to="/tv-shows" className="hover:text-primary underline underline-offset-2">
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition-all duration-300 group-hover:text-cinema-red" />
+            </Link>
+            <Link
+              to="/tv-shows"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101319] px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cinema-red/40 hover:bg-[#151922]"
+            >
+              <span className="text-[13.5px] font-semibold text-white/85 group-hover:text-white">
                 All TV Shows
-              </Link>
-            </li>
-          </ul>
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition-all duration-300 group-hover:text-cinema-red" />
+            </Link>
+          </div>
         </section>
       </div>
 

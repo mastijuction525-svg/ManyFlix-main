@@ -1,8 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Movie, TVShow } from '@/lib/tmdb';
-
-/** Disabled: no save/load; browse UI hidden. Set true to re-enable. */
-const CONTINUE_WATCHING_ENABLED = false;
 
 export interface ContinueWatchingItem {
   content: Movie | TVShow;
@@ -13,55 +10,75 @@ export interface ContinueWatchingItem {
   seasonNumber?: number; // for TV shows
 }
 
-/** Entries are removed this long after `lastWatched` (last play / progress update). */
-const CONTINUE_WATCHING_TTL_MS = 3 * 60 * 60 * 1000;
+const STORAGE_KEY = 'netflix-continue-watching';
+/** Broadcast so every mounted consumer (home row, modal, player) stays in sync. */
+const SYNC_EVENT = 'manyflix:continue-watching-updated';
+/** Entries are dropped this long after the last real playback activity. */
+const CONTINUE_WATCHING_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 const purgeExpiredItems = (items: ContinueWatchingItem[]): ContinueWatchingItem[] =>
   items.filter((item) => Date.now() - item.lastWatched < CONTINUE_WATCHING_TTL_MS);
 
-const saveToStorage = (items: ContinueWatchingItem[]) => {
-  if (!CONTINUE_WATCHING_ENABLED) return;
-  const activeItems = purgeExpiredItems(items);
-  if (activeItems.length) {
-    localStorage.setItem('netflix-continue-watching', JSON.stringify(activeItems));
-  } else {
-    localStorage.removeItem('netflix-continue-watching');
+const readFromStorage = (): ContinueWatchingItem[] => {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return purgeExpiredItems(parsed as ContinueWatchingItem[]).sort(
+      (a, b) => b.lastWatched - a.lastWatched
+    );
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return [];
   }
 };
 
+const writeToStorage = (items: ContinueWatchingItem[]) => {
+  if (typeof window === 'undefined') return;
+  const active = purgeExpiredItems(items);
+  if (active.length) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(active));
+  } else {
+    localStorage.removeItem(STORAGE_KEY);
+  }
+  window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: active }));
+};
+
 export const useContinueWatching = () => {
-  const [continueWatchingItems, setContinueWatchingItems] = useState<ContinueWatchingItem[]>([]);
+  const [continueWatchingItems, setContinueWatchingItems] = useState<ContinueWatchingItem[]>(
+    () => readFromStorage()
+  );
 
+  // Keep every hook instance in sync (same tab via CustomEvent, other tabs via storage)
   useEffect(() => {
-    if (!CONTINUE_WATCHING_ENABLED) return;
+    const refresh = () => setContinueWatchingItems(readFromStorage());
+    window.addEventListener(SYNC_EVENT, refresh);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener(SYNC_EVENT, refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, []);
 
-    const savedItems = localStorage.getItem('netflix-continue-watching');
-    if (savedItems) {
-      try {
-        const items = JSON.parse(savedItems) as ContinueWatchingItem[];
-        const activeItems = purgeExpiredItems(items);
-        const sortedItems = activeItems.sort(
-          (a, b) => b.lastWatched - a.lastWatched
-        );
-        if (activeItems.length !== items.length) {
-          saveToStorage(sortedItems);
-        }
-        setContinueWatchingItems(sortedItems);
-      } catch (error) {
-        console.error('Error parsing continue watching items:', error);
-        localStorage.removeItem('netflix-continue-watching');
-      }
-    }
-
+  // Periodic expiry sweep
+  useEffect(() => {
     const intervalId = window.setInterval(() => {
-      setContinueWatchingItems((prev) => {
-        const activeItems = purgeExpiredItems(prev);
-        if (activeItems.length === prev.length) return prev;
-        saveToStorage(activeItems);
-        return activeItems;
-      });
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return;
+        const active = purgeExpiredItems(parsed as ContinueWatchingItem[]);
+        if (active.length !== parsed.length) {
+          writeToStorage(active);
+          setContinueWatchingItems(active);
+        }
+      } catch {
+        // Malformed storage is handled by the next readFromStorage call
+      }
     }, 60_000);
-
     return () => window.clearInterval(intervalId);
   }, []);
 
@@ -73,49 +90,39 @@ export const useContinueWatching = () => {
       episodeNumber?: number,
       seasonNumber?: number
     ) => {
-      if (!CONTINUE_WATCHING_ENABLED) return;
-
       const newItem: ContinueWatchingItem = {
         content,
         mediaType,
-        progress: Math.min(Math.max(progress, 0), 100), // Clamp between 0-100
+        progress: Math.min(Math.max(progress, 0), 100),
         lastWatched: Date.now(),
-        episodeNumber: mediaType === 'tv' ? (episodeNumber || 1) : undefined,
-        seasonNumber: mediaType === 'tv' ? (seasonNumber || 1) : undefined,
+        episodeNumber: mediaType === 'tv' ? episodeNumber || 1 : undefined,
+        seasonNumber: mediaType === 'tv' ? seasonNumber || 1 : undefined,
       };
 
-      setContinueWatchingItems((prevItems) => {
-        const filteredItems = prevItems.filter(
-          (item) => !(item.content.id === content.id && item.mediaType === mediaType)
-        );
-
-        const updatedItems = [newItem, ...filteredItems];
-
-        const limitedItems = updatedItems.slice(0, 10);
-
-        saveToStorage(limitedItems);
-        return limitedItems;
-      });
+      // Read the latest storage snapshot so rapid updates never use stale state.
+      const filtered = readFromStorage().filter(
+        (item) => !(item.content.id === content.id && item.mediaType === mediaType)
+      );
+      const updated = [newItem, ...filtered].slice(0, 12);
+      writeToStorage(updated);
+      setContinueWatchingItems(updated);
     },
     []
   );
 
   const removeFromContinueWatching = useCallback((contentId: number, mediaType: 'movie' | 'tv') => {
-    if (!CONTINUE_WATCHING_ENABLED) return;
-
-    setContinueWatchingItems((prevItems) => {
-      const updatedItems = prevItems.filter(
-        (item) => !(item.content.id === contentId && item.mediaType === mediaType)
-      );
-      saveToStorage(updatedItems);
-      return updatedItems;
-    });
+    const updated = readFromStorage().filter(
+      (item) => !(item.content.id === contentId && item.mediaType === mediaType)
+    );
+    writeToStorage(updated);
+    setContinueWatchingItems(updated);
 
     try {
       const recentlyWatched = JSON.parse(localStorage.getItem('recentlyWatched') || '[]');
-      const filteredRecentlyWatched = recentlyWatched.filter((item: { tmdbId: number; type: string }) => {
-        return !(item.tmdbId === contentId && item.type === mediaType);
-      });
+      const filteredRecentlyWatched = recentlyWatched.filter(
+        (item: { tmdbId: number; type: string }) =>
+          !(item.tmdbId === contentId && item.type === mediaType)
+      );
       localStorage.setItem('recentlyWatched', JSON.stringify(filteredRecentlyWatched));
     } catch (error) {
       console.error('Error removing from recently watched:', error);
@@ -130,65 +137,75 @@ export const useContinueWatching = () => {
       episodeNumber?: number,
       seasonNumber?: number
     ) => {
-      if (!CONTINUE_WATCHING_ENABLED) return;
-
-      setContinueWatchingItems((prevItems) => {
-      const itemIndex = prevItems.findIndex(
-        item => item.content.id === contentId && item.mediaType === mediaType
+      const prevItems = readFromStorage();
+      const index = prevItems.findIndex(
+        (item) => item.content.id === contentId && item.mediaType === mediaType
       );
+      if (index === -1) return;
 
-      if (itemIndex !== -1) {
-        const updatedItems = [...prevItems];
-        updatedItems[itemIndex] = {
-          ...updatedItems[itemIndex],
-          progress: Math.min(Math.max(progress, 0), 100),
-          lastWatched: Date.now(),
-          episodeNumber: mediaType === 'tv' ? (episodeNumber || updatedItems[itemIndex].episodeNumber || 1) : undefined,
-          seasonNumber: mediaType === 'tv' ? (seasonNumber || updatedItems[itemIndex].seasonNumber || 1) : undefined,
-        };
+      const clamped = Math.min(Math.max(progress, 0), 100);
 
-        // Remove if watched more than 95% or keep if progress is significant
-        if (progress >= 95) {
-          updatedItems.splice(itemIndex, 1);
-        } else if (progress > 5) {
-          // Move to front as most recently watched only if progress is significant
-          const [item] = updatedItems.splice(itemIndex, 1);
-          updatedItems.unshift(item);
-        }
-
-        saveToStorage(updatedItems);
-        return updatedItems;
+      // Finished titles drop out of Continue Watching
+      if (clamped >= 95) {
+        const updated = prevItems.filter((_, i) => i !== index);
+        writeToStorage(updated);
+        setContinueWatchingItems(updated);
+        return;
       }
 
-      return prevItems;
-      });
+      const updated = [...prevItems];
+      updated[index] = {
+        ...updated[index],
+        progress: clamped,
+        lastWatched: Date.now(),
+        episodeNumber:
+          mediaType === 'tv'
+            ? episodeNumber || updated[index].episodeNumber || 1
+            : undefined,
+        seasonNumber:
+          mediaType === 'tv'
+            ? seasonNumber || updated[index].seasonNumber || 1
+            : undefined,
+      };
+
+      // Most recently watched first
+      const [moved] = updated.splice(index, 1);
+      updated.unshift(moved);
+      writeToStorage(updated);
+      setContinueWatchingItems(updated);
     },
     []
   );
 
-  const getProgress = (contentId: number, mediaType: 'movie' | 'tv') => {
-    const item = continueWatchingItems.find(
-      item => item.content.id === contentId && item.mediaType === mediaType
-    );
-    return item?.progress || 0;
-  };
+  const getProgress = useCallback(
+    (contentId: number, mediaType: 'movie' | 'tv') => {
+      const item = continueWatchingItems.find(
+        (entry) => entry.content.id === contentId && entry.mediaType === mediaType
+      );
+      return item?.progress || 0;
+    },
+    [continueWatchingItems]
+  );
 
-  const getResumeData = (contentId: number, mediaType: 'movie' | 'tv') => {
-    const item = continueWatchingItems.find(
-      item => item.content.id === contentId && item.mediaType === mediaType
-    );
-    return {
-      progress: item?.progress || 0,
-      seasonNumber: item?.seasonNumber || 1,
-      episodeNumber: item?.episodeNumber || 1,
-      hasWatchHistory: !!item && item.progress > 0
-    };
-  };
+  const getResumeData = useCallback(
+    (contentId: number, mediaType: 'movie' | 'tv') => {
+      const item = continueWatchingItems.find(
+        (entry) => entry.content.id === contentId && entry.mediaType === mediaType
+      );
+      return {
+        progress: item?.progress || 0,
+        seasonNumber: item?.seasonNumber || 1,
+        episodeNumber: item?.episodeNumber || 1,
+        hasWatchHistory: !!item && item.progress > 0,
+      };
+    },
+    [continueWatchingItems]
+  );
 
   const clearContinueWatching = useCallback(() => {
-    if (!CONTINUE_WATCHING_ENABLED) return;
     setContinueWatchingItems([]);
-    localStorage.removeItem('netflix-continue-watching');
+    localStorage.removeItem(STORAGE_KEY);
+    window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: [] }));
   }, []);
 
   return {

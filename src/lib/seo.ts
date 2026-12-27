@@ -255,6 +255,7 @@ export const STATIC_SITEMAP_PATHS = [
   '/movies',
   '/tv-shows',
   '/new-popular',
+  '/discover',
   '/my-list',
   '/disclaimer',
   '/about',

@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-// import { useContinueWatching } from '@/hooks/useContinueWatching';
+import { CalendarClock, Loader2, X } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useToast } from '@/hooks/use-toast';
+import { useContinueWatching } from '@/hooks/useContinueWatching';
+import type { Movie, TVShow } from '@/lib/tmdb';
 
 /** Player env-only credentials / endpoints (set in `.env` with `VITE_` prefix). */
 const TMDB_API_KEY = (import.meta.env.VITE_TMDB_API_KEY ?? '').trim();
@@ -63,19 +65,54 @@ export const Player: React.FC<PlayerProps> = ({
   const [isRequesting, setIsRequesting] = useState(false);
   const [requestStatus, setRequestStatus] = useState<'none' | 'success' | 'already_requested'>('none');
   const [releaseStatus, setReleaseStatus] = useState<'checking' | 'released' | 'not_released'>('checking');
+  const [frameLoaded, setFrameLoaded] = useState(false);
 
   const watchStartTimeRef = useRef<number>(0);
   const tmdbSaveKeyRef = useRef<string | null>(null);
+  const durationRef = useRef<number>(0);
+  const contentRef = useRef<Movie | TVShow | null>(null);
+  const baseProgressRef = useRef<number>(0);
+  const finalizedRef = useRef(false);
+  const cw = useContinueWatching();
+  const cwRef = useRef(cw);
+  cwRef.current = cw;
+
   const isMobile = useIsMobile();
   const { toast } = useToast();
 
+  durationRef.current = contentDuration;
+
+  /** Persist real elapsed watch time (never fake progress). */
+  const persistProgress = useCallback(() => {
+    if (!watchStartTimeRef.current) return;
+    const content = contentRef.current;
+    if (!content) return;
+    const elapsedMinutes = (Date.now() - watchStartTimeRef.current) / 60000;
+    const duration = durationRef.current || (type === 'tv' ? 45 : 120);
+    const progress = Math.min(100, baseProgressRef.current + (elapsedMinutes / duration) * 100);
+    cwRef.current.updateProgress(tmdbId, type, progress, episode ?? 1, season ?? 1);
+  }, [tmdbId, type, season, episode]);
+
   const handlePlayerClose = useCallback(() => {
-    if (onClose) {
-      const finalWatchTime = (Date.now() - watchStartTimeRef.current) / (1000 * 60);
-      const finalProgress = Math.min((finalWatchTime / contentDuration) * 100, 100);
-      onClose();
+    if (!finalizedRef.current) {
+      finalizedRef.current = true;
+      persistProgress();
     }
-  }, [onClose, contentDuration, tmdbId, type, episode, season]);
+    if (onClose) onClose();
+  }, [onClose, persistProgress]);
+
+  const playbackKey = `${tmdbId}|${type}|${season ?? ''}|${episode ?? ''}`;
+
+  // Reset per-title state when the episode/title changes
+  useEffect(() => {
+    setLoading(true);
+    setError('');
+    setFrameLoaded(false);
+    setReleaseStatus('checking');
+    finalizedRef.current = false;
+    setContentDuration(0);
+    durationRef.current = 0;
+  }, [playbackKey]);
 
   // --- Release date & content info ---
   useEffect(() => {
@@ -98,7 +135,9 @@ export const Player: React.FC<PlayerProps> = ({
 
         if (!isMounted) return;
 
-        setContentDuration(data.runtime || (type === 'tv' ? 45 : 120));
+        const runtime = data.runtime || (type === 'tv' ? 45 : 120);
+        setContentDuration(runtime);
+        durationRef.current = runtime;
         const releaseDateStr = data.release_date || data.air_date;
         if (releaseDateStr) {
           const parsedYear = new Date(releaseDateStr).getFullYear();
@@ -143,6 +182,16 @@ export const Player: React.FC<PlayerProps> = ({
     };
   }, [tmdbId, type, season, episode]);
 
+  // --- Close on Escape ---
+  useEffect(() => {
+    if (!onClose) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handlePlayerClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handlePlayerClose, onClose]);
+
   // --- Popstate handling for back button ---
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
@@ -158,21 +207,56 @@ export const Player: React.FC<PlayerProps> = ({
     };
   }, [handlePlayerClose]);
 
-  // --- Watch start time ---
+  // --- Watch start time + periodic progress checkpoint ---
   useEffect(() => {
     watchStartTimeRef.current = Date.now();
-  }, []);
+    return () => {
+      // Player unmounted without going through the close button
+      if (!finalizedRef.current) {
+        finalizedRef.current = true;
+        persistProgress();
+      }
+    };
+  }, [playbackKey, persistProgress]);
 
-  // --- Save to recently watched (and Yandex Metrica) ---
+  useEffect(() => {
+    if (releaseStatus !== 'released') return;
+    const timer = window.setInterval(persistProgress, 15_000);
+    return () => window.clearInterval(timer);
+  }, [releaseStatus, persistProgress]);
+
+  // --- Save to recently watched, continue watching & Yandex Metrica ---
   useEffect(() => {
     let isMounted = true;
-    const playbackKey = `${tmdbId}|${type}|${season ?? ''}|${episode ?? ''}`;
-    if (tmdbSaveKeyRef.current === playbackKey) return;
-    tmdbSaveKeyRef.current = playbackKey;
+    const key = `${tmdbId}|${type}|${season ?? ''}|${episode ?? ''}`;
+    if (tmdbSaveKeyRef.current === key) return;
+    tmdbSaveKeyRef.current = key;
+
+    const existing = cwRef.current.getResumeData(tmdbId, type);
+    baseProgressRef.current = existing.progress;
+
+    const registerContinueWatching = (content: Movie | TVShow) => {
+      contentRef.current = content;
+      cwRef.current.addToContinueWatching(
+        content,
+        type,
+        baseProgressRef.current,
+        episode ?? 1,
+        season ?? 1
+      );
+    };
+
+    const fallbackContent = (): Movie | TVShow =>
+      type === 'movie'
+        ? ({ id: tmdbId, title, overview: '', poster_path: null, backdrop_path: null, vote_average: 0 } as unknown as Movie)
+        : ({ id: tmdbId, name: title, overview: '', poster_path: null, backdrop_path: null, vote_average: 0 } as unknown as TVShow);
 
     const saveContent = async () => {
       try {
-        if (!TMDB_API_KEY) return;
+        if (!TMDB_API_KEY) {
+          if (isMounted) registerContinueWatching(fallbackContent());
+          return;
+        }
 
         const endpoint =
           type === 'movie'
@@ -185,9 +269,9 @@ export const Player: React.FC<PlayerProps> = ({
 
         const name = data.title || data.name;
         const poster = data.backdrop_path || data.poster_path;
-        const imageUrl = poster ? `https://image.tmdb.org/t/p/w500${poster}` : '/fallback.jpg';
+        const imageUrl = poster ? `https://image.tmdb.org/t/p/w500${poster}` : '/placeholder.svg';
 
-        const existing = JSON.parse(localStorage.getItem('recentlyWatched') || '[]');
+        const existingRecent = JSON.parse(localStorage.getItem('recentlyWatched') || '[]');
         const newItem = {
           title: name,
           tmdbId,
@@ -200,7 +284,7 @@ export const Player: React.FC<PlayerProps> = ({
 
         const updated = [
           newItem,
-          ...existing.filter(
+          ...existingRecent.filter(
             (i: { tmdbId: number; season: number | null; episode: number | null }) =>
               i.tmdbId !== tmdbId ||
               i.season !== newItem.season ||
@@ -213,8 +297,11 @@ export const Player: React.FC<PlayerProps> = ({
         if (YANDEX_METRICA_ID && window.ym) {
           window.ym(YANDEX_METRICA_ID, 'reachGoal', 'Views', { title: name });
         }
+
+        registerContinueWatching({ ...(data as Movie | TVShow), id: tmdbId });
       } catch (err) {
         console.error('Content save error:', err);
+        if (isMounted) registerContinueWatching(fallbackContent());
       }
     };
 
@@ -223,7 +310,7 @@ export const Player: React.FC<PlayerProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [tmdbId, type, season, episode]);
+  }, [tmdbId, type, season, episode, title]);
 
   // --- Request content (kept for the "not found" overlay) ---
   const handleRequestContent = async () => {
@@ -275,32 +362,40 @@ export const Player: React.FC<PlayerProps> = ({
     }
   };
 
-  // --- Reusable Close Button ---
   const CloseButton = () => (
     <button
+      type="button"
       onClick={handlePlayerClose}
-      className="absolute top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition-all duration-300 ease-in-out hover:bg-black/80 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50"
       aria-label="Close player"
+      className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-md transition-all hover:scale-105 hover:border-white/35 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cinema-red active:scale-95"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2.5}
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
+      <X className="h-5 w-5" strokeWidth={2.4} />
     </button>
   );
 
   // --- Loading screen ---
   if (loading) {
     return (
-      <div className="fixed inset-0 bg-black z-[999999] flex items-center justify-center">
-        {onClose && <CloseButton />}
-        <div className="text-white text-xl">Loading player...</div>
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed inset-0 z-[999999] flex h-dvh flex-col items-center justify-center bg-[#050608]"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(242,48,75,0.16),transparent_60%)]" />
+        {onClose && (
+          <div className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10">
+            <CloseButton />
+          </div>
+        )}
+        <div className="relative flex flex-col items-center px-6 text-center">
+          <div className="relative flex h-20 w-20 items-center justify-center">
+            <div className="absolute inset-0 rounded-full border border-white/10" />
+            <Loader2 className="h-9 w-9 animate-spin text-cinema-red" />
+          </div>
+          <p className="eyebrow mt-6 !text-[10px] text-cinema-red">Now Loading</p>
+          <h2 className="display-title mt-2 line-clamp-2 max-w-md text-2xl sm:text-3xl">{title}</h2>
+          <p className="mt-3 text-sm text-white/50">Preparing your cinematic experience…</p>
+        </div>
       </div>
     );
   }
@@ -308,11 +403,30 @@ export const Player: React.FC<PlayerProps> = ({
   // --- Not yet released ---
   if (error && releaseStatus === 'not_released') {
     return (
-      <div className="fixed inset-0 bg-black z-[999999] flex items-center justify-center p-4">
-        {onClose && <CloseButton />}
-        <div className="text-center p-8 max-w-lg bg-gray-900/70 backdrop-blur-sm rounded-xl shadow-2xl border border-gray-700">
-          <h2 className="text-2xl font-bold text-white mb-2">Coming Soon!</h2>
-          <p className="text-gray-300 text-lg">{error}</p>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} release information`}
+        className="fixed inset-0 z-[999999] flex h-dvh items-center justify-center bg-[#050608] p-4"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(242,48,75,0.14),transparent_60%)]" />
+        {onClose && (
+          <div className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10">
+            <CloseButton />
+          </div>
+        )}
+        <div className="cinema-panel relative w-full max-w-lg p-8 text-center sm:p-10">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-cinema-red/30 bg-cinema-red/10 text-cinema-red">
+            <CalendarClock className="h-7 w-7" />
+          </div>
+          <p className="eyebrow mt-5 !text-[10px] text-cinema-red">Coming Soon</p>
+          <h2 className="display-title mt-2 text-2xl sm:text-3xl">{title}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-white/60">{error}</p>
+          {onClose && (
+            <button type="button" onClick={handlePlayerClose} className="btn-glass-cinema mt-7 !h-11">
+              Back to Browse
+            </button>
+          )}
         </div>
       </div>
     );
@@ -327,18 +441,49 @@ export const Player: React.FC<PlayerProps> = ({
     : {};
 
   return (
-    <div className="fixed inset-0 bg-black z-[999999] flex flex-col">
-      {onClose && <CloseButton />}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} player`}
+      className="fixed inset-0 z-[999999] flex h-dvh w-screen flex-col overflow-hidden bg-black"
+    >
+      {/* Top overlay: title & close (non-blocking so player controls stay usable) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 bg-gradient-to-b from-black/75 via-black/25 to-transparent p-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))]">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-cinema-red">
+            {type === 'movie' ? 'Now Playing · Film' : `Now Playing · S${season ?? 1} E${episode ?? 1}`}
+          </p>
+          <h2 className="mt-1 line-clamp-1 max-w-[70vw] font-display text-sm font-bold text-white/95 sm:text-base">
+            {title}
+          </h2>
+          <p className="mt-0.5 text-[11px] text-white/45">{contentYear}</p>
+        </div>
+        {onClose && <CloseButton />}
+      </div>
 
-      <div className="w-full h-full">
+      {!frameLoaded && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#050608]"
+        >
+          <Loader2 className="h-8 w-8 animate-spin text-cinema-red" />
+          <p className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-white/50">
+            Loading stream
+          </p>
+        </div>
+      )}
+
+      <div className="h-full w-full flex-1">
         <iframe
           src={playerEmbedUrl}
-          title="ManyFlix player"
+          title={`${title} — ManyFlix player`}
           frameBorder="0"
-          allow="autoplay; fullscreen"
+          allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
           scrolling="no"
-          className="w-full h-full border-none block"
+          onLoad={() => setFrameLoaded(true)}
+          className="block h-full w-full border-none"
           {...mobileIframeProps}
         />
       </div>

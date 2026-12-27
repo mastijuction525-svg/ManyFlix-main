@@ -15,11 +15,10 @@ import {
   TMDB_IMAGE_URL 
 } from '@/lib/tmdb';
 import { useMyList } from '@/hooks/useMyList';
-// import { useContinueWatching } from '@/hooks/useContinueWatching';
+import { useContinueWatching } from '@/hooks/useContinueWatching';
 import { useLikes } from '@/hooks/useLikes';
 import { useMovieDetails, useTVShowDetails, useTVShowSeasonDetails } from '@/hooks/useTMDBQuery';
 import { useSimilarContent } from '@/hooks/useSimilarContent';
-import { useIsMobile } from '@/hooks/use-mobile';
 
 // Import components directly for faster loading
 import { EpisodeList } from './EpisodeList';
@@ -61,7 +60,7 @@ const Top10Badge = ({ rank }: { rank?: number }) => {
   if (!rank) return null;
   return (
     <div className="flex items-center gap-1.5">
-      <div className="bg-[#E50914] text-white text-[9px] font-black leading-none px-1.5 py-1 rounded-sm flex flex-col items-center">
+      <div className="flex flex-col items-center rounded-md bg-gradient-to-br from-[#FF5468] to-[#B0122C] px-1.5 py-1 text-[9px] font-black leading-none text-white shadow-glow-red">
         <span>TOP</span>
         <span>10</span>
       </div>
@@ -154,9 +153,12 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
   const [activeTab, setActiveTab] = useState<'episodes' | 'more-like-this' | 'details'>('episodes');
   const modalRef = useRef<HTMLDivElement>(null);
   
-  const isMobile = useIsMobile();
   const { isInMyList, toggleMyList } = useMyList();
-  // const { getResumeData } = useContinueWatching();
+  const { getResumeData } = useContinueWatching();
+  const resumeData = useMemo(
+    () => getResumeData(item?.id || 0, mediaType),
+    [getResumeData, item?.id, mediaType]
+  );
   const { likes, isLiked, toggleLike } = useLikes(item?.id || 0);
   
   // Use React Query hooks for data fetching with optimized stale time
@@ -191,14 +193,6 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
   if (!item) {
     return null;
   }
-
-  // Continue watching disabled — no resume/progress in browse modal
-  const resumeData = {
-    progress: 0,
-    seasonNumber: 1,
-    episodeNumber: 1,
-    hasWatchHistory: false,
-  };
 
   // Reset state when modal opens with new content, but only if user hasn't manually selected a season
   useEffect(() => {
@@ -431,7 +425,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
            Desktop → Netflix-style max-w-[900px], bg-[#141414], rounded-md
       */}
       <DialogContent
-        className="w-[min(100vw-1rem,920px)] max-w-[920px] h-[100dvh] sm:h-[min(90dvh,920px)] max-h-[100dvh] sm:max-h-[90dvh] overflow-hidden p-0 bg-[#141414] border-none [&>button]:hidden backdrop-blur-none rounded-none sm:rounded-xl shadow-2xl"
+        className="w-[min(100vw-1rem,920px)] max-w-[920px] h-[100dvh] sm:h-[min(90dvh,920px)] max-h-[100dvh] sm:max-h-[90dvh] overflow-hidden p-0 bg-[#0C0E13] border border-white/10 [&>button]:hidden backdrop-blur-none rounded-none sm:rounded-2xl shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)]"
         onInteractOutside={(e) => {
           const target = e.target as HTMLElement;
           if (target.closest('[role="menu"]') || target.closest('[data-radix-popper-content-wrapper]')) {
@@ -479,25 +473,9 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                   transition={{ duration: 0.4, ease: "easeOut" }}
                 />
                 
-                {/* Netflix Logo Overlay for mobile content older than 31 days */}
-                {isMobile && isOlderThan31Days && (
-                  <motion.div 
-                    className="absolute top-4 left-4 z-20"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    <img 
-                      src="/lovable-uploads/8cd6d8fc-7af0-4a3e-b16c-cc4046308648.png" 
-                      alt="Netflix"
-                      className="w-8 h-12 object-contain"
-                    />
-                  </motion.div>
-                )}
-                
                 <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-black/70" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0E13] via-[#0C0E13]/25 to-black/50" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-transparent to-black/45" />
               </motion.div>
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-muted to-muted-foreground/20 flex items-center justify-center">
@@ -525,9 +503,10 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
               variant="ghost"
               size="icon"
               onClick={onClose}
-              className="absolute top-6 right-6 z-50 h-14 w-14 rounded-full bg-black/70 hover:bg-black/90 text-white backdrop-blur-md border-2 border-white/30 hover:border-white/50 transition-all duration-300 hover:scale-110 shadow-2xl"
+              aria-label="Close"
+              className="absolute top-4 right-4 z-50 h-11 w-11 min-h-11 min-w-11 rounded-full bg-black/60 hover:bg-black/85 text-white backdrop-blur-md border border-white/20 hover:border-white/45 transition-all duration-300 hover:scale-105 shadow-2xl"
             >
-              <X className="h-7 w-7" />
+              <X className="h-5 w-5" />
             </Button>
           </div>
 
@@ -536,18 +515,19 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
             {backdropUrl ? (
               <>
                 <img src={backdropUrl} alt={title} className="w-full h-full object-cover" />
-                {/* Netflix-style gradient overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#14141450] to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#14141430] via-transparent to-transparent" />
+                {/* Cinematic gradient overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0E13] via-[#0C0E13]/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0C0E13]/70 via-transparent to-transparent" />
               </>
             ) : (
               <div className="w-full h-full bg-[#1f1f1f]" />
             )}
 
-            {/* Desktop close button — minimal Netflix style */}
+            {/* Desktop close button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-50 w-9 h-9 rounded-full bg-[#141414] flex items-center justify-center hover:bg-[#2a2a2a] transition-colors"
+              aria-label="Close"
+              className="absolute top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/55 backdrop-blur-md transition-all hover:border-white/40 hover:bg-black/80"
             >
               <X className="h-5 w-5 text-white" />
             </button>
@@ -555,18 +535,26 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
             {/* Recently added badge */}
             {isRecentlyAdded && (
               <div className="absolute top-4 left-4 z-10">
-                <span className="bg-[#E50914] text-white text-xs font-semibold px-2 py-1 rounded-sm">Recently added</span>
+                <span className="recently-added-badge">Recently added</span>
               </div>
             )}
 
             {/* Title + action buttons at bottom of hero */}
-            <div className="absolute bottom-8 left-6 right-6">
+            <div className="absolute bottom-7 left-6 right-6">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 }}
+                className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-white/65"
+              >
+                <img src="/manyflix-mark.svg" alt="" aria-hidden="true" className="h-4 w-4 rounded" />
+                ManyFlix Originals
+              </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="text-white font-black text-4xl md:text-5xl leading-none tracking-tight drop-shadow-lg mb-4"
-                style={{ fontFamily: "'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+                className="display-title mb-4 line-clamp-2 text-4xl text-white drop-shadow-lg md:text-5xl"
               >
                 {title}
               </motion.h1>
@@ -575,22 +563,28 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 }}
-                className="flex items-center gap-2"
+                className="flex items-center gap-2.5"
               >
                 {/* Play */}
                 <button
                   onClick={handleDirectPlay}
-                  className="flex items-center gap-2 bg-white text-black font-bold text-base px-6 py-2 rounded hover:bg-white/85 transition-colors"
+                  className="btn-light-cinema !h-11 !px-6"
                 >
-                  <Play className="h-5 w-5 fill-black" />
-                  {source === 'continue-watching' ? 'Resume' : (resumeData.progress > 5 ? 'Resume' : 'Play')}
+                  <Play className="h-[18px] w-[18px] fill-current" />
+                  {resumeData.progress > 1 ? 'Resume' : 'Play'}
                 </button>
 
                 {/* My List */}
                 <button
                   onClick={() => toggleMyList(item, mediaType)}
-                  className="w-10 h-10 rounded-full border-2 border-white/70 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-colors"
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all ${
+                    isInMyList(item.id)
+                      ? 'border-cinema-red/60 bg-cinema-red/25 text-cinema-red'
+                      : 'border-white/25 bg-white/[0.07] text-white hover:border-white/50 hover:bg-white/15'
+                  }`}
                   title={isInMyList(item.id) ? 'Remove from My List' : 'Add to My List'}
+                  aria-label={isInMyList(item.id) ? 'Remove from My List' : 'Add to My List'}
+                  aria-pressed={isInMyList(item.id)}
                 >
                   <Plus className={`h-5 w-5 transition-transform ${isInMyList(item.id) ? 'rotate-45' : ''}`} />
                 </button>
@@ -598,20 +592,23 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                 {/* Like */}
                 <button
                   onClick={handleLikeClick}
-                  className={`w-10 h-10 rounded-full border-2 flex items-center justify-center transition-colors ${
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all ${
                     isLiked
-                      ? 'border-white bg-white/20 text-white'
-                      : 'border-white/70 text-white hover:border-white hover:bg-white/10'
+                      ? 'border-cinema-red/60 bg-cinema-red/25 text-white'
+                      : 'border-white/25 bg-white/[0.07] text-white hover:border-white/50 hover:bg-white/15'
                   }`}
                   title="Rate"
+                  aria-label="Like this title"
+                  aria-pressed={isLiked}
                 >
-                  <ThumbsUp className={`h-5 w-5 ${isLiked ? 'fill-white' : ''}`} />
+                  <ThumbsUp className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
                 </button>
 
                 {/* Mute toggle — right aligned */}
                 <button
                   onClick={() => setIsMuted(!isMuted)}
-                  className="ml-auto w-10 h-10 rounded-full border-2 border-white/70 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-colors"
+                  className="ml-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/[0.07] text-white backdrop-blur-md transition-all hover:border-white/50 hover:bg-white/15"
+                  aria-label={isMuted ? 'Unmute preview' : 'Mute preview'}
                 >
                   {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
                 </button>
@@ -623,40 +620,40 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
               MOBILE CONTENT (sm:hidden) — unchanged from original file 1
           ════════════════════════════════════════════════════════════════ */}
           <div className="sm:hidden px-4 py-4 space-y-4">
-            {/* Netflix Series Badge */}
+            {/* ManyFlix badge */}
             <div className="flex items-center gap-2">
-              <div className="text-netflix-red text-xl font-black tracking-tight">N</div>
-              <span className="text-white/90 font-medium text-xs tracking-widest uppercase">
-                {mediaType === 'movie' ? 'FILM' : 'SERIES'}
+              <img src="/manyflix-mark.svg" alt="" aria-hidden="true" className="h-5 w-5 rounded" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-cinema-red">
+                {mediaType === 'movie' ? 'ManyFlix Film' : 'ManyFlix Series'}
               </span>
             </div>
             
-            <h1 className="text-2xl font-black text-foreground leading-tight tracking-tight">
+            <h1 className="font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-white">
               {title}
             </h1>
             
             {/* Match percentage and metadata */}
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="text-green-500 font-semibold">{Math.round((item.vote_average / 10) * 100)}% match</span>
+              <span className="font-semibold text-cinema-emerald">{Math.round((item.vote_average / 10) * 100)}% Match</span>
               <span className="text-muted-foreground">{new Date(releaseDate || '').getFullYear()}</span>
-              <span className="text-muted-foreground border border-muted-foreground/30 px-1 text-xs">U/A 16+</span>
+              <span className="meta-pill">U/A 16+</span>
               {isTVDetails(details) && (
                 <span className="text-muted-foreground">{details.number_of_seasons} Season{details.number_of_seasons > 1 ? 's' : ''}</span>
               )}
               {isMovieDetails(details) && details.runtime && (
                 <span className="text-muted-foreground">{formatRuntime(details.runtime)}</span>
               )}
-              <span className="text-muted-foreground border border-muted-foreground/30 px-1 text-xs">HD</span>
+              <span className="meta-pill">HD</span>
             </div>
             
             {/* Action buttons */}
             <div className="space-y-3">
               <Button
                 onClick={handleDirectPlay}
-                className="w-full flex items-center justify-center gap-2 text-lg px-6 py-4 rounded-md bg-white text-black font-semibold hover:bg-gray-200 transition-colors"
+                className="btn-light-cinema w-full !h-13 min-h-[52px] !rounded-full text-base"
               >
                 <Play className="h-5 w-5 fill-current" />
-                {source === 'continue-watching' ? 'Play' : (resumeData.progress > 5 ? 'Play' : 'Play')}
+                {resumeData.progress > 1 ? 'Resume' : 'Play'}
               </Button>
               
               {/* Trailer button */}
@@ -664,20 +661,20 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                 <Button
                   onClick={() => setShowTrailer(true)}
                   variant="outline"
-                  className="w-full flex items-center justify-center gap-2 text-sm px-4 py-2 rounded-md border-gray-500 text-white bg-transparent hover:bg-gray-800/50 transition-colors"
+                  className="btn-glass-cinema w-full !h-12 !rounded-full border-white/15 bg-white/[0.04] text-sm text-white hover:bg-white/10 hover:text-white"
                 >
                   <Info className="h-4 w-4" />
-                  Trailer
+                  Watch Trailer
                 </Button>
               )}
             </div>
             
             {/* Resume progress indicator for mobile */}
-            {resumeData.progress > 5 && resumeData.progress < 95 && (
+            {resumeData.progress > 1 && resumeData.progress < 95 && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">Continue watching</span>
-                  <span className="text-sm text-green-500 font-semibold">
+                  <span className="text-sm text-cinema-emerald font-semibold">
                     {Math.round(resumeData.progress)}% complete
                     {mediaType === 'tv' && resumeData.hasWatchHistory && (
                       <span className="ml-2 text-muted-foreground">S{resumeData.seasonNumber}:E{resumeData.episodeNumber}</span>
@@ -891,7 +888,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
               <div className="col-span-2 space-y-4">
                 {/* Meta row */}
                 <div className="flex flex-wrap items-center gap-3 text-sm">
-                  <span className="text-green-500 font-semibold text-base">
+                  <span className="font-semibold text-base text-cinema-emerald">
                     {Math.round((item.vote_average / 10) * 100)}% Match
                   </span>
                   {releaseDate && <span className="text-white/70">{new Date(releaseDate).getFullYear()}</span>}
@@ -1040,7 +1037,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                     {isSimilarLoading ? (
                       <div className="grid grid-cols-3 gap-3">
                         {[...Array(6)].map((_, i) => (
-                          <div key={i} className="bg-[#2a2a2a] rounded animate-pulse" style={{ aspectRatio: '16/10' }} />
+                          <div key={i} className="skeleton !rounded-xl" style={{ aspectRatio: '16/10' }} />
                         ))}
                       </div>
                     ) : enhancedSimilarContent.length > 0 ? (
@@ -1055,7 +1052,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                           return (
                             <div
                               key={s.id}
-                              className="group bg-[#2a2a2a] rounded overflow-hidden cursor-pointer hover:ring-2 hover:ring-white/40 transition-all"
+                              className="group cursor-pointer overflow-hidden rounded-xl border border-white/[0.07] bg-[#171B23] transition-all hover:border-white/25 hover:shadow-cinema-card"
                               onClick={() => handleSimilarItemMoreInfo(s, sType)}
                             >
                               {/* Thumbnail */}
@@ -1066,7 +1063,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                 />
                                 <div className="absolute bottom-2 right-2">
-                                  <span className="bg-green-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                  <span className="rounded-md bg-black/70 px-2 py-1 text-[10px] font-bold text-cinema-emerald backdrop-blur-md">
                                     {s.matchPercentage}% Match
                                   </span>
                                 </div>
@@ -1075,7 +1072,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
                               <div className="p-3 space-y-1.5">
                                 <div className="flex items-start justify-between gap-2">
                                   <div className="flex items-center gap-2 text-xs text-white/50">
-                                    <span className="text-green-500 font-semibold">{s.matchPercentage}%</span>
+                                    <span className="font-semibold text-cinema-emerald">{s.matchPercentage}%</span>
                                     {sYear && <span>{sYear}</span>}
                                     <span className="border border-white/30 px-1 rounded-sm text-[10px]">HD</span>
                                   </div>

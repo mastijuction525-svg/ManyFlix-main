@@ -1,375 +1,360 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Play, Plus, Info, Volume2, VolumeX } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { TMDB_IMAGE_URL, Movie, TVShow, getTrending, getTVShowDetails } from '@/lib/tmdb';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Play, Plus, Check, Info, ChevronLeft, ChevronRight, Star, Flame } from 'lucide-react';
+import { TMDB_IMAGE_URL, Movie, TVShow } from '@/lib/tmdb';
 import { useMyList } from '@/hooks/useMyList';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useTrending, usePopularMovies, usePopularTVShows } from '@/hooks/useTMDBQuery';
 
 interface HeroSectionProps {
   onPlayClick: (item: Movie | TVShow, mediaType: 'movie' | 'tv') => void;
   onInfoClick: (item: Movie | TVShow, mediaType: 'movie' | 'tv') => void;
 }
 
-const WEDNESDAY_BANNER =
-  'https://image.tmdb.org/t/p/original/cbODFqkcmRgrYH8NkG4Q4Hcg8Z1.jpg';
+const GENRE_MAP: Record<number, string> = {
+  28: 'Action', 12: 'Adventure', 16: 'Animation', 35: 'Comedy',
+  80: 'Crime', 99: 'Documentary', 18: 'Drama', 10751: 'Family',
+  14: 'Fantasy', 36: 'History', 27: 'Horror', 10402: 'Music',
+  9648: 'Mystery', 10749: 'Romance', 878: 'Sci-Fi', 53: 'Thriller',
+  10752: 'War', 37: 'Western', 10759: 'Action & Adventure',
+  10762: 'Kids', 10765: 'Sci-Fi & Fantasy', 10768: 'War & Politics',
+};
 
-const WEDNESDAY_ID = 273240;
+const ROTATE_MS = 9000;
 
-export const HeroSection = ({
-  onPlayClick,
-  onInfoClick,
-}: HeroSectionProps) => {
-  const [featuredContent, setFeaturedContent] = useState<Movie | TVShow | null>(null);
-  const [wednesdayData, setWednesdayData] = useState<TVShow | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
+const getMediaType = (item: Movie | TVShow): 'movie' | 'tv' => ('title' in item ? 'movie' : 'tv');
+const getTitle = (item: Movie | TVShow) => ('title' in item ? item.title : item.name);
+const getDate = (item: Movie | TVShow) => ('release_date' in item ? item.release_date : item.first_air_date);
 
-  const isMobile = useIsMobile();
+export const HeroSection = ({ onPlayClick, onInfoClick }: HeroSectionProps) => {
+  const [index, setIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const { data: trending = [], isLoading: trendingLoading } = useTrending('all', 'week');
+  const { data: popularMovies = [], isLoading: moviesLoading } = usePopularMovies();
+  const { data: popularTV = [], isLoading: tvLoading } = usePopularTVShows();
   const { isInMyList, toggleMyList } = useMyList();
 
-  /* ───────────────── FETCH ───────────────── */
-  useEffect(() => {
-    let cancelled = false;
+  const isLoading = trendingLoading && moviesLoading && tvLoading;
 
-    const fetchFeaturedContent = async () => {
-      const mobileViewport =
-        typeof window !== 'undefined' && window.innerWidth < 768;
+  const slides = useMemo(() => {
+    const seen = new Set<string>();
+    const pool = [...trending, ...popularMovies, ...popularTV];
+    const picked: (Movie | TVShow)[] = [];
 
-      try {
-        if (mobileViewport) {
-          const wednesdayResponse = await getTVShowDetails(WEDNESDAY_ID);
-
-          if (cancelled) return;
-
-          setWednesdayData(wednesdayResponse);
-          setFeaturedContent(wednesdayResponse);
-          return;
-        }
-
-        const [wednesdayResponse, trendingResponse] = await Promise.all([
-          getTVShowDetails(WEDNESDAY_ID),
-          getTrending('all', 'week'),
-        ]);
-
-        if (cancelled) return;
-
-        setWednesdayData(wednesdayResponse);
-
-        const results = trendingResponse.results ?? [];
-        const randomIndex = Math.floor(
-          Math.random() * Math.min(results.length, 10)
-        );
-
-        setFeaturedContent(results[randomIndex] ?? wednesdayResponse);
-      } catch (error) {
-        console.error('Error fetching featured content:', error);
-
-        try {
-          const fallback = await getTVShowDetails(WEDNESDAY_ID);
-
-          if (cancelled) return;
-
-          setFeaturedContent(fallback);
-          setWednesdayData(fallback);
-        } catch (fallbackError) {
-          console.error('Failed to fetch Wednesday fallback:', fallbackError);
-        }
-      } finally {
-        if (!cancelled) setIsLoading(false);
-      }
-    };
-
-    fetchFeaturedContent();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  /* ───────────────── MOBILE SWITCH ───────────────── */
-  useEffect(() => {
-    if (
-      isMobile &&
-      wednesdayData &&
-      featuredContent?.id !== WEDNESDAY_ID
-    ) {
-      setFeaturedContent(wednesdayData);
+    for (const item of pool) {
+      const mediaType = getMediaType(item);
+      const key = `${mediaType}-${item.id}`;
+      if (seen.has(key) || !item.backdrop_path || !item.overview) continue;
+      seen.add(key);
+      picked.push(item);
+      if (picked.length >= 6) break;
     }
-  }, [isMobile, wednesdayData, featuredContent?.id]);
+    return picked;
+  }, [trending, popularMovies, popularTV]);
 
-  /* ───────────────── HANDLERS ───────────────── */
-  const handlePlayClick = useCallback(() => {
-    if (!featuredContent) return;
+  const count = slides.length;
 
-    onInfoClick(
-      featuredContent,
-      'title' in featuredContent ? 'movie' : 'tv'
-    );
-  }, [featuredContent, onInfoClick]);
+  useEffect(() => {
+    if (index >= count && count > 0) setIndex(0);
+  }, [count, index]);
 
-  const handleMyList = useCallback(() => {
-    if (!featuredContent) return;
+  const goTo = useCallback(
+    (next: number) => {
+      if (count === 0) return;
+      setIndex(((next % count) + count) % count);
+    },
+    [count]
+  );
 
-    toggleMyList(
-      featuredContent,
-      'title' in featuredContent ? 'movie' : 'tv'
-    );
-  }, [featuredContent, toggleMyList]);
+  // Auto-rotate (pauses on hover/focus, respects reduced motion, stops when tab hidden)
+  useEffect(() => {
+    if (count <= 1 || isPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  /* ───────────────── LOADING ───────────────── */
-  if (isLoading || !featuredContent) {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        setIndex((current) => (current + 1) % count);
+      }
+    }, ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [count, isPaused, index]);
+
+  const active = slides[index];
+
+  /* ── Loading skeleton ─────────────────────────────────────────────── */
+  if (isLoading && !active) {
     return (
-      <div className="relative h-screen flex items-center justify-center bg-muted animate-pulse">
-        <div className="text-center">
-          <div className="w-64 h-8 bg-muted-foreground/20 rounded mb-4" />
-          <div className="w-96 h-4 bg-muted-foreground/20 rounded" />
+      <section
+        aria-busy="true"
+        aria-label="Featured title loading"
+        className="-mt-[calc(var(--nav-height)+env(safe-area-inset-top,0px))] relative flex h-[86svh] min-h-[560px] max-h-[900px] items-end overflow-hidden bg-[#0A0C11]"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(242,48,75,0.16),transparent_55%),radial-gradient(ellipse_at_20%_80%,rgba(54,78,140,0.18),transparent_60%)]" />
+        <div className="shell relative z-10 w-full pb-20 lg:pb-24">
+          <div className="skeleton h-5 w-36" />
+          <div className="skeleton mt-5 h-12 w-[min(78vw,560px)] sm:h-16" />
+          <div className="skeleton mt-4 h-4 w-64" />
+          <div className="skeleton mt-4 h-4 w-[min(84vw,520px)]" />
+          <div className="skeleton mt-2 h-4 w-[min(64vw,380px)]" />
+          <div className="mt-8 flex gap-3">
+            <div className="skeleton h-12 w-40 rounded-full" />
+            <div className="skeleton h-12 w-36 rounded-full" />
+          </div>
         </div>
-      </div>
+      </section>
     );
   }
 
-  /* ───────────────── DERIVED ───────────────── */
-  const title =
-    'title' in featuredContent
-      ? featuredContent.title
-      : featuredContent.name;
-
-  const mediaType =
-    'title' in featuredContent ? 'movie' : 'tv';
-
-  const releaseDate =
-    'release_date' in featuredContent
-      ? featuredContent.release_date
-      : featuredContent.first_air_date;
-
-  const releaseYear = releaseDate
-    ? new Date(releaseDate).getFullYear()
-    : null;
-
-  const matchPct = Math.min(
-    99,
-    Math.round((featuredContent.vote_average / 10) * 100)
-  );
-
-  const rating = mediaType === 'tv' ? 'TV-14' : 'PG-13';
-
-  const backdropUrl = isMobile
-    ? WEDNESDAY_BANNER
-    : featuredContent.backdrop_path
-      ? `${TMDB_IMAGE_URL.original}${featuredContent.backdrop_path}`
-      : WEDNESDAY_BANNER;
-
-  const inList = isInMyList(featuredContent.id);
-
-  /* ───────────────── RENDER ───────────────── */
-  return (
-    <div className="relative h-screen overflow-hidden">
-      {/* Background */}
-      {backdropUrl && (
-        <div
-          className="absolute inset-0 scale-105 bg-cover bg-center bg-no-repeat will-change-transform"
-          style={{
-            backgroundImage: `url(${backdropUrl})`,
-            filter: isMobile
-              ? 'none'
-              : 'brightness(0.85) contrast(1.1) saturate(1.2)',
-            height: '100vh',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center center',
-          }}
-        />
-      )}
-
-      {/* ───────────────── DESKTOP OVERLAYS ───────────────── */}
-
-      {/* Desktop left vignette */}
-      <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-black/85 via-black/25 to-transparent" />
-
-      {/* Bottom page blend */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-
-      {/* Top navbar fade */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/55 to-transparent" />
-
-      {/* ───────────────── MOBILE VIGNETTE ───────────────── */}
-
-      {/* Soft cinematic vignette only */}
-      <div
-        className="absolute inset-0 sm:hidden pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at center, transparent 48%, rgba(0,0,0,0.28) 100%)',
-        }}
-      />
-
-      {/* Bottom readability fade */}
-      <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-
-      {/* Ambient glow */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-netflix-red/10 rounded-full blur-3xl pointer-events-none sm:hidden" />
-
-      <div className="absolute bottom-1/3 left-1/3 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none sm:hidden" />
-
-      {/* ───────────────── CONTENT ───────────────── */}
-      <div className="relative z-10 flex flex-col h-full">
-
-        {/* ═════════ DESKTOP ═════════ */}
-        <div className="hidden sm:flex flex-col justify-end h-full px-10 lg:px-20 pb-[7vh] lg:pb-[10vh]">
-
-          {/* Type */}
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-[#E50914] font-black text-xl tracking-tight italic select-none">
-              N
-            </span>
-
-            <span className="text-white/80 text-[11px] font-bold tracking-[0.28em] uppercase">
-              {mediaType === 'tv' ? 'Series' : 'Film'}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h1 className="font-black text-white leading-[0.90] tracking-tight drop-shadow-[0_4px_28px_rgba(0,0,0,0.8)] max-w-[13ch] mb-5 text-5xl md:text-6xl lg:text-[5.5rem] xl:text-[6.5rem]">
-            {title}
+  /* ── Empty state (no catalog data) ────────────────────────────────── */
+  if (!active) {
+    return (
+      <section className="relative flex min-h-[60svh] items-center overflow-hidden bg-[#0A0C11]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(242,48,75,0.16),transparent_55%),radial-gradient(ellipse_at_20%_80%,rgba(54,78,140,0.18),transparent_60%)]" />
+        <div className="shell relative z-10 py-24">
+          <p className="eyebrow text-cinema-red">ManyFlix</p>
+          <h1 className="display-title mt-3 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">
+            YOUR CINEMA. <span className="text-gradient">YOUR WORLD.</span>
           </h1>
-
-          {/* Meta */}
-          <div className="flex items-center gap-3 mb-5 flex-wrap">
-            <span className="text-[#46d369] font-bold text-sm">
-              {matchPct}% Match
-            </span>
-
-            {releaseYear && (
-              <span className="text-white/65 text-sm">
-                {releaseYear}
-              </span>
-            )}
-
-            <span className="border border-white/45 text-white/65 text-[10px] px-1.5 py-0.5 leading-none rounded-sm tracking-wide">
-              {rating}
-            </span>
-
-            <span className="text-white/65 text-sm">
-              {mediaType === 'tv' ? 'Series' : 'Movie'}
-            </span>
-
-            <span className="border border-white/45 text-white/65 text-[10px] px-1.5 py-0.5 leading-none rounded-sm tracking-wide">
-              HD
-            </span>
-          </div>
-
-          {/* Overview */}
-          <p className="text-white/90 leading-relaxed font-light max-w-sm md:max-w-md lg:max-w-xl line-clamp-3 lg:line-clamp-4 mb-7 drop-shadow text-sm md:text-base lg:text-[1.05rem]">
-            {featuredContent.overview}
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
+            Featured titles could not be loaded right now. Head to Discover to keep exploring the
+            catalog.
           </p>
-
-          {/* Buttons */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handlePlayClick}
-              className="flex items-center gap-2.5 px-8 lg:px-10 py-2.5 lg:py-3 bg-white text-black font-bold rounded-[4px] hover:bg-white/85 active:scale-95 transition-all duration-150 shadow-lg text-sm lg:text-[1rem]"
-            >
-              <Play className="h-5 w-5 lg:h-[22px] lg:w-[22px] fill-black flex-shrink-0" />
-              Play
-            </button>
-
-            <button
-              onClick={() => onInfoClick(featuredContent, mediaType)}
-              className="flex items-center gap-2.5 px-8 lg:px-10 py-2.5 lg:py-3 bg-[rgba(109,109,110,0.7)] text-white font-bold rounded-[4px] hover:bg-[rgba(109,109,110,0.5)] active:scale-95 transition-all duration-150 backdrop-blur-sm text-sm lg:text-[1rem]"
-            >
-              <Info className="h-5 w-5 lg:h-[22px] lg:w-[22px] flex-shrink-0" />
-              More Info
-            </button>
-          </div>
-
-          {/* Right controls */}
-          <div className="absolute right-10 lg:right-20 bottom-[7vh] lg:bottom-[10vh] flex items-center gap-3">
-            <button
-              onClick={() => setIsMuted((m) => !m)}
-              aria-label={isMuted ? 'Unmute' : 'Mute'}
-              className="w-9 h-9 rounded-full border-2 border-white/55 bg-black/40 text-white flex items-center justify-center hover:border-white hover:bg-black/60 transition-all duration-150"
-            >
-              {isMuted ? (
-                <VolumeX className="h-4 w-4" />
-              ) : (
-                <Volume2 className="h-4 w-4" />
-              )}
-            </button>
-
-            <div className="border-l-2 border-white/55 pl-3 pr-5 py-1.5 bg-black/35 text-white/90 text-[11px] font-semibold tracking-widest uppercase">
-              {rating}
-            </div>
-          </div>
         </div>
+      </section>
+    );
+  }
 
-        {/* ═════════ MOBILE ═════════ */}
-        <div className="sm:hidden flex flex-col h-full">
-          <div className="flex-1" />
+  const mediaType = getMediaType(active);
+  const title = getTitle(active);
+  const releaseDate = getDate(active);
+  const releaseYear = releaseDate ? new Date(releaseDate).getFullYear() : null;
+  const matchPct = Math.min(99, Math.round(active.vote_average * 10));
+  const genres = (active.genre_ids ?? [])
+    .map((id) => GENRE_MAP[id])
+    .filter(Boolean)
+    .slice(0, 3);
+  const inList = isInMyList(active.id);
+  const backdropPath = active.backdrop_path;
+  const isExternal = backdropPath?.startsWith('http');
 
-          <div className="px-4 pb-8 pt-4 space-y-4 animate-fade-in">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="text-netflix-red text-xl font-black tracking-tight">
-                N
-              </div>
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="Featured titles"
+      className="-mt-[calc(var(--nav-height)+env(safe-area-inset-top,0px))] relative h-[88svh] min-h-[600px] max-h-[960px] w-full overflow-hidden bg-[#08090C]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') goTo(index + 1);
+        if (e.key === 'ArrowLeft') goTo(index - 1);
+      }}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const delta = e.changedTouches[0].clientX - touchStartX.current;
+        if (Math.abs(delta) > 48) goTo(index + (delta < 0 ? 1 : -1));
+        touchStartX.current = null;
+      }}
+    >
+      {/* ── Backdrop layers ───────────────────────────────────────────── */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={`${mediaType}-${active.id}`}
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {isExternal ? (
+            <img
+              src={backdropPath}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full scale-[1.04] object-cover object-center"
+            />
+          ) : (
+            <picture>
+              <source
+                media="(min-width: 1024px)"
+                srcSet={`${TMDB_IMAGE_URL.w1280}${backdropPath} 1280w, ${TMDB_IMAGE_URL.original}${backdropPath} 2000w`}
+                sizes="100vw"
+              />
+              <source
+                media="(min-width: 640px)"
+                srcSet={`${TMDB_IMAGE_URL.w780}${backdropPath} 780w, ${TMDB_IMAGE_URL.w1280}${backdropPath} 1280w`}
+                sizes="100vw"
+              />
+              <img
+                src={`${TMDB_IMAGE_URL.w780}${backdropPath}`}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                className="h-full w-full scale-[1.04] object-cover object-[center_28%] motion-safe:animate-kenburns"
+              />
+            </picture>
+          )}
+        </motion.div>
+      </AnimatePresence>
 
-              <span className="text-white/90 font-medium text-xs tracking-widest uppercase">
-                SERIES
+      {/* ── Cinematic overlays ───────────────────────────────────────── */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090C] via-[#08090C]/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090C] via-[#08090C]/70 to-transparent sm:via-[#08090C]/45 lg:via-[#08090C]/20" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/25 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)] sm:block" />
+
+      {/* ── Content ───────────────────────────────────────────────────── */}
+      <div className="shell relative z-10 flex h-full flex-col justify-end pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-16 lg:pb-24">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`content-${mediaType}-${active.id}`}
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[720px]"
+          >
+            {/* Eyebrow */}
+            <div className="mb-4 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cinema-red/40 bg-cinema-red/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF8795] backdrop-blur-md">
+                <Flame className="h-3 w-3" />
+                Featured
               </span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/65">
+                {mediaType === 'tv' ? 'Series' : 'Film'}
+              </span>
+              {index === 0 && (
+                <span className="hidden text-[11px] font-medium tracking-wide text-white/45 sm:inline">
+                  · Trending this week
+                </span>
+              )}
             </div>
 
-            <h1 className="text-3xl font-black text-white drop-shadow-2xl leading-tight tracking-tight">
-              {isMobile && wednesdayData
-                ? wednesdayData.name
-                : title}
+            {/* Title */}
+            <h1 className="display-title text-shadow-hero max-w-[16ch] text-[clamp(2.35rem,6.2vw,5.25rem)]">
+              {title}
             </h1>
 
-            <div className="flex flex-wrap gap-2 mb-4">
-              <span className="text-white/80 text-sm">
-                {mediaType === 'movie' ? 'Comedy' : 'Sci-Fi'}
-              </span>
-
-              <span className="text-white/60 text-sm">•</span>
-
-              <span className="text-white/80 text-sm">
-                Action & Adventure
-              </span>
-
-              <span className="text-white/60 text-sm">•</span>
-
-              <span className="text-white/80 text-sm">
-                {mediaType === 'movie'
-                  ? 'Spy Movies'
-                  : 'Based on Comics'}
-              </span>
+            {/* Meta */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] sm:text-sm">
+              {matchPct > 0 && (
+                <span className="inline-flex items-center gap-1 font-bold text-cinema-emerald">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cinema-emerald" />
+                  {matchPct}% Match
+                </span>
+              )}
+              {releaseYear && <span className="font-medium text-white/75">{releaseYear}</span>}
+              {active.vote_average > 0 && (
+                <span className="inline-flex items-center gap-1 font-semibold text-white/85">
+                  <Star className="h-3.5 w-3.5 fill-cinema-gold text-cinema-gold" />
+                  {active.vote_average.toFixed(1)}
+                </span>
+              )}
+              <span className="meta-pill">{mediaType === 'tv' ? 'Series' : 'Movie'}</span>
+              <span className="meta-pill">HD</span>
+              {genres.length > 0 && (
+                <span className="hidden items-center gap-2 text-white/60 sm:inline-flex">
+                  <span className="h-1 w-1 rounded-full bg-white/40" />
+                  {genres.join(' · ')}
+                </span>
+              )}
             </div>
 
-            <div className="flex gap-3">
-              <Button
-                onClick={handlePlayClick}
-                className="flex-1 flex items-center justify-center gap-2 text-lg px-6 py-4 rounded-md bg-white text-black font-semibold"
-              >
-                <Play className="h-5 w-5 fill-current" />
-                Play
-              </Button>
+            {/* Overview */}
+            <p className="text-shadow-hero mt-4 line-clamp-3 max-w-xl text-sm leading-relaxed text-white/[0.78] sm:text-[15px] lg:line-clamp-3 lg:text-base">
+              {active.overview}
+            </p>
 
-              <Button
-                onClick={handleMyList}
-                className="flex-1 flex items-center justify-center gap-2 text-lg px-6 py-4 rounded-md bg-gray-600/80 backdrop-blur-sm text-white font-semibold"
+            {/* Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => onPlayClick(active, mediaType)}
+                className="btn-light-cinema h-12 !px-6 text-[15px] sm:h-[52px] sm:!px-7"
               >
-                <Plus
-                  className={`h-5 w-5 ${
-                    inList ? 'rotate-45' : ''
-                  } transition-transform duration-300`}
-                />
+                <Play className="h-[18px] w-[18px] fill-current" />
+                Watch Now
+              </button>
+              <button
+                type="button"
+                onClick={() => onInfoClick(active, mediaType)}
+                className="btn-glass-cinema h-12 !px-5 text-[15px] sm:h-[52px] sm:!px-6"
+              >
+                <Info className="h-[18px] w-[18px]" />
+                More Info
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleMyList(active, mediaType)}
+                aria-pressed={inList}
+                className="btn-glass-cinema h-12 !w-12 !px-0 sm:h-[52px] sm:!w-[52px]"
+                aria-label={inList ? `Remove ${title} from My List` : `Add ${title} to My List`}
+                title={inList ? 'Remove from My List' : 'Add to My List'}
+              >
+                {inList ? (
+                  <Check className="h-[18px] w-[18px] text-cinema-emerald" />
+                ) : (
+                  <Plus className="h-[18px] w-[18px]" />
+                )}
+              </button>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
-                My List
-              </Button>
+        {/* ── Slide controls ─────────────────────────────────────────── */}
+        {count > 1 && (
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2" role="tablist" aria-label="Choose featured title">
+              {slides.map((slide, i) => (
+                <button
+                  key={`${getMediaType(slide)}-${slide.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`Show ${getTitle(slide)}`}
+                  onClick={() => goTo(i)}
+                  className="group relative h-6 py-2.5 focus-visible:outline-none"
+                >
+                  <span
+                    className={`block h-1 rounded-full transition-all duration-500 ${
+                      i === index
+                        ? 'w-9 bg-gradient-to-r from-[#FF5468] to-[#F2304B] shadow-[0_0_12px_rgba(242,48,75,0.7)]'
+                        : 'w-4 bg-white/25 group-hover:bg-white/50'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span className="mr-1 hidden font-display text-xs font-semibold tabular-nums tracking-[0.2em] text-white/50 sm:inline">
+                {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                onClick={() => goTo(index - 1)}
+                aria-label="Previous featured title"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-white/80 backdrop-blur-md transition-all hover:border-white/35 hover:bg-white/15 hover:text-white active:scale-95"
+              >
+                <ChevronLeft className="h-[18px] w-[18px]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(index + 1)}
+                aria-label="Next featured title"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-white/80 backdrop-blur-md transition-all hover:border-white/35 hover:bg-white/15 hover:text-white active:scale-95"
+              >
+                <ChevronRight className="h-[18px] w-[18px]" />
+              </button>
             </div>
           </div>
-        </div>
+        )}
       </div>
-
-      {/* Bottom page blend */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
-    </div>
+    </section>
   );
 };

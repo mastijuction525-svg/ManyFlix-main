@@ -28,12 +28,12 @@ const Search = () => {
   const [selectedMediaType, setSelectedMediaType] = useState<'movie' | 'tv'>('movie');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // const { addToContinueWatching } = useContinueWatching();
-
-  const { data: searchResults = [], isLoading: isSearching } = useSearch(
-    query,
-    query.trim().length > 0
-  );
+  const {
+    data: searchResults = [],
+    isLoading: isSearching,
+    isError,
+    refetch,
+  } = useSearch(query, query.trim().length > 0);
 
   useEffect(() => {
     let createdMeta: HTMLMetaElement | null = null;
@@ -86,6 +86,18 @@ const Search = () => {
       sessionStorage.setItem(STORAGE_DISPLAY, query);
     }
   }, [query, location.pathname]);
+
+  // Stay in sync when chips / mobile surfaces choose a new term
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const term = (e as CustomEvent<string>).detail;
+      if (typeof term === 'string' && term.trim()) {
+        setQuery(term);
+      }
+    };
+    window.addEventListener('manyflix:search-sync', handler);
+    return () => window.removeEventListener('manyflix:search-sync', handler);
+  }, []);
 
   const handlePlay = useCallback(async (item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
     try {
@@ -149,6 +161,9 @@ const Search = () => {
         onPlay={handlePlay}
         onMoreInfo={handleMoreInfo}
         isLoading={isSearching}
+        isError={isError}
+        onRetry={() => refetch()}
+        onQuerySelect={setQuery}
       />
       {modal}
     </>
