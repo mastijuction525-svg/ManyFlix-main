@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://manyflix-redesign-d5hnvxakx-secret12.vercel.app/">Live deployment (cinematic redesign)</a>
+  <a href="https://manyflix-redesign-48evqviwz-secret12.vercel.app/">Live deployment (cinematic redesign)</a>
 </p>
 
 ## About

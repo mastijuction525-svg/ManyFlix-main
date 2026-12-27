@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import { Compass, Flame } from 'lucide-react';
 import { MediaCarousel } from '@/components/MediaCarousel';
 import { MediaModalLazy as MediaModal } from '@/components/MediaModalLazy';
-import { TrailerModal } from '@/components/TrailerModal';
 import { Top10Carousel } from '@/components/Top10Carousel';
 import { PageHeader } from '@/components/PageHeader';
-import { Movie, TVShow, getMovieDetails, getTVShowDetails } from '@/lib/tmdb';
+import { Movie, TVShow } from '@/lib/tmdb';
 import {
   useTrending,
   usePopularTVShows,
@@ -21,8 +20,6 @@ const NewAndPopular = () => {
   const [selectedItem, setSelectedItem] = useState<Movie | TVShow | null>(null);
   const [selectedMediaType, setSelectedMediaType] = useState<'movie' | 'tv'>('movie');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isTrailerOpen, setIsTrailerOpen] = useState(false);
-  const [trailerKey, setTrailerKey] = useState<string | null>(null);
 
   // Fetch trending and new content
   const { data: trendingAll = [], isLoading: isTrendingAllLoading } = useTrending('all', 'week');
@@ -79,30 +76,11 @@ const NewAndPopular = () => {
     popularTVShows,
   ]);
 
-  const handlePlay = async (item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
-    try {
-      const details = mediaType === 'movie'
-        ? await getMovieDetails(item.id)
-        : await getTVShowDetails(item.id);
-
-      const trailer = details.videos?.results.find(
-        (video) => video.type === 'Trailer' && video.site === 'YouTube'
-      );
-
-      if (trailer) {
-        setTrailerKey(trailer.key);
-        setIsTrailerOpen(true);
-      } else {
-        setSelectedItem(item);
-        setSelectedMediaType(mediaType);
-        setIsModalOpen(true);
-      }
-    } catch (error) {
-      console.error('Error playing content:', error);
-      setSelectedItem(item);
-      setSelectedMediaType(mediaType);
-      setIsModalOpen(true);
-    }
+  /** Play opens the full player via MediaModal (trailer stays a separate action). */
+  const handlePlay = (item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
+    setSelectedItem(item);
+    setSelectedMediaType(mediaType);
+    setIsModalOpen(true);
   };
 
   const handleMoreInfo = (item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
@@ -233,12 +211,6 @@ const NewAndPopular = () => {
         />
       )}
 
-      <TrailerModal
-        isOpen={isTrailerOpen}
-        onClose={() => setIsTrailerOpen(false)}
-        videoKey={trailerKey}
-        title={selectedItem ? ('title' in selectedItem ? selectedItem.title : selectedItem.name) : ''}
-      />
     </>
   );
 };

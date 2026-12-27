@@ -650,7 +650,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
             <div className="space-y-3">
               <Button
                 onClick={handleDirectPlay}
-                className="btn-light-cinema w-full !h-13 min-h-[52px] !rounded-full text-base"
+                className="btn-light-cinema w-full !h-12 min-h-[52px] !rounded-full text-base"
               >
                 <Play className="h-5 w-5 fill-current" />
                 {resumeData.progress > 1 ? 'Resume' : 'Play'}

@@ -11,14 +11,8 @@ import { useRegisterNavbarSearch, useRegisterNavbarSearchActions } from '@/conte
 
 // Lazy load heavy components
 const MediaModal = lazy(() => import('@/components/MediaModalLazy').then(module => ({ default: module.MediaModalLazy })));
-const TrailerModal = lazy(() => import('@/components/TrailerModal').then(module => ({ default: module.TrailerModal })));
 
-import {
-  Movie,
-  TVShow,
-  getMovieDetails,
-  getTVShowDetails,
-} from '@/lib/tmdb';
+import { Movie, TVShow } from '@/lib/tmdb';
 import {
   useTrending,
   usePopularMovies,
@@ -110,8 +104,6 @@ const Index = memo(() => {
   const [selectedItem, setSelectedItem] = useState<Movie | TVShow | null>(null);
   const [selectedMediaType, setSelectedMediaType] = useState<'movie' | 'tv'>('movie');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isTrailerOpen, setIsTrailerOpen] = useState(false);
-  const [trailerKey, setTrailerKey] = useState<string | null>(null);
   const [selectedSource, setSelectedSource] = useState<'continue-watching' | 'default'>('default');
   const [watchedContent, setWatchedContent] = useState<{ id: number; mediaType: 'movie' | 'tv'; title: string } | null>(null);
 
@@ -249,38 +241,18 @@ const Index = memo(() => {
     });
   }, []);
 
-  const handlePlay = useCallback(async (item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
+  /** Play opens the full movie/episode player via MediaModal (trailer stays a separate action). */
+  const handlePlay = useCallback((item: Movie | TVShow, mediaType: 'movie' | 'tv') => {
     if ('franchiseSlug' in item && item.franchiseSlug) {
       navigate(`/franchise/${item.franchiseSlug}`);
       return;
     }
 
     triggerRecommendationForItem(item, mediaType);
-
-    try {
-      const details = mediaType === 'movie'
-        ? await getMovieDetails(item.id)
-        : await getTVShowDetails(item.id);
-
-      const trailer = details.videos?.results.find(
-        video => video.type === 'Trailer' && video.site === 'YouTube'
-      );
-
-      if (trailer) {
-        setTrailerKey(trailer.key);
-        setIsTrailerOpen(true);
-      } else {
-        // Fallback: open modal if no trailer
-        setSelectedItem(item);
-        setSelectedMediaType(mediaType);
-        setIsModalOpen(true);
-      }
-    } catch (error) {
-      console.error('Error playing content:', error);
-      setSelectedItem(item);
-      setSelectedMediaType(mediaType);
-      setIsModalOpen(true);
-    }
+    setSelectedItem(item);
+    setSelectedMediaType(mediaType);
+    setSelectedSource('default');
+    setIsModalOpen(true);
   }, [navigate, triggerRecommendationForItem]);
 
   const handleMoreInfo = useCallback((item: Movie | TVShow, mediaType: 'movie' | 'tv', source?: 'continue-watching') => {
@@ -582,12 +554,6 @@ const Index = memo(() => {
           />
         )}
 
-        <TrailerModal
-          isOpen={isTrailerOpen}
-          onClose={() => setIsTrailerOpen(false)}
-          videoKey={trailerKey}
-          title={selectedItem ? ('title' in selectedItem ? selectedItem.title : selectedItem.name) : ''}
-        />
       </Suspense>
     </>
   );
