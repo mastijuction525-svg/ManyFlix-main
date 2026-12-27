@@ -37,7 +37,7 @@ export const OptimizedMediaCard = React.memo(
 
     const {
       title, releaseYear, mediaType,
-      posterUrl, srcSet, isNew, matchPct, rating, genreLabels,
+      posterUrl, srcSet, isNew, matchPct, genreLabels,
       isContinueWatching,
     } = useMemo(() => {
       const title = 'title' in item ? item.title : item.name;
@@ -55,12 +55,18 @@ export const OptimizedMediaCard = React.memo(
         : false;
 
       const matchPct = Math.min(99, Math.round((item.vote_average / 10) * 100));
-      const rating = item.vote_average > 0 ? item.vote_average.toFixed(1) : null;
 
-      const genreLabels = (item.genre_ids ?? [])
-        .slice(0, 2)
-        .map((id) => GENRE_MAP[id])
-        .filter(Boolean) as string[];
+      // Top-10 rank + rating logic (post-compute, outside useMemo)
+      const itemRating = item.vote_average > 0 ? item.vote_average.toFixed(1) : null;
+      let top10Rank: number | null = null;
+      let displayRating: string | null = null;
+      if (rank !== undefined) {
+        // rank is 1-indexed; we always show it even if rating also exists
+        top10Rank = rank;
+        if (!itemRating) displayRating = itemRating;
+      } else if (item.vote_average > 0 && !rank) {
+        displayRating = itemRating;
+      }
 
       const isAbsolute = item.poster_path?.startsWith('http');
       const posterUrl = item.poster_path
@@ -74,7 +80,7 @@ export const OptimizedMediaCard = React.memo(
 
       return {
         title, releaseYear, mediaType,
-        posterUrl, srcSet, isNew, matchPct, rating, genreLabels,
+        posterUrl, srcSet, isNew, matchPct, genreLabels,
         isContinueWatching: progress !== undefined,
       };
     }, [item, progress]);
@@ -149,22 +155,22 @@ export const OptimizedMediaCard = React.memo(
             className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cinema-red"
           />
 
-          {/* Top-left rating / badges */}
+          {/* Top-left rating / rank */}
           <div className="pointer-events-none absolute left-2 top-2 z-20 flex flex-wrap items-center gap-1.5">
-            {rating && (
+            {rank !== undefined && (
+              <span className="rank-numeral text-[10px] uppercase tracking-[0.1em]">
+                # {rank}
+              </span>
+            )}
+            {item.vote_average > 0 && rank === undefined && (
               <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-2 py-1 text-[10px] font-bold leading-none text-white backdrop-blur-md">
                 <Star className="h-3 w-3 fill-cinema-gold text-cinema-gold" />
-                {rating}
+                {item.vote_average.toFixed(1)}
               </span>
             )}
             {isNew && (
               <span className="rounded-full bg-gradient-to-r from-[#FF5468] to-[#D91C38] px-2 py-1 text-[9px] font-extrabold uppercase leading-none tracking-[0.12em] text-white shadow-[0_4px_14px_-4px_rgba(242,48,75,0.8)]">
                 New
-              </span>
-            )}
-            {rank && !rating && (
-              <span className="rounded-full border border-white/15 bg-black/55 px-2 py-1 text-[10px] font-bold leading-none text-white backdrop-blur-md">
-                #{rank}
               </span>
             )}
           </div>

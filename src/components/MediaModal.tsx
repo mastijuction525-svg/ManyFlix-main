@@ -80,7 +80,7 @@ const NetflixEpisodeRow = ({ episode, index, onPlay }: {
     <div className="group flex gap-4 p-4 rounded hover:bg-white/5 transition-colors border-b border-white/5 last:border-0">
       {/* Episode number */}
       <div className="flex items-center justify-center w-8 shrink-0">
-        <span className="text-[#808080] text-2xl font-light">{episode.episode_number ?? index + 1}</span>
+        <span className="cine-index text-2xl font-light">{episode.episode_number ?? index + 1}</span>
       </div>
 
       {/* Thumbnail */}
@@ -95,19 +95,19 @@ const NetflixEpisodeRow = ({ episode, index, onPlay }: {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
-          <div className="w-full h-full bg-[#2a2a2a] flex items-center justify-center">
-            <Play className="h-6 w-6 text-white/40" />
+          <div className="w-full h-full bg-[#12161E] flex items-center justify-center">
+            <Play className="h-6 w-6 text-cinema-amber/60" />
           </div>
         )}
         {/* Play icon overlay */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-          <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center">
-            <Play className="h-5 w-5 text-black fill-black ml-0.5" />
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity var(--cine-line-strong)">
+          <div className="w-10 h-10 rounded-full bg-[#171B23] flex items-center justify-center">
+            <Play className="h-5 w-5 fill-cinema-amber text-cinema-amber" />
           </div>
         </div>
         {/* Runtime badge */}
         {episode.runtime && (
-          <div className="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded">
+          <div className="absolute bottom-1 right-1 bg-cinema-amber/10 text-cinema-amber text-[10px] px-1.5 py-0.5 rounded">
             {episode.runtime}m
           </div>
         )}
@@ -447,7 +447,7 @@ export const MediaModal = ({ isOpen, onClose, item, mediaType, onPlay, onPlayIni
         </DialogHeader>
         <motion.div 
           className="relative h-full w-full overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y scroll-container font-netflix"
-          style={{ scrollbarWidth: 'thin', scrollbarColor: '#333 transparent' }}
+          style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(168, 173, 184, 0.3) transparent' }}
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.97 }}

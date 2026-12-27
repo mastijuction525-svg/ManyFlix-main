@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Play, Plus, Check, Info, ChevronLeft, ChevronRight, Star, Flame } from 'lucide-react';
 import { TMDB_IMAGE_URL, Movie, TVShow } from '@/lib/tmdb';
 import { useMyList } from '@/hooks/useMyList';
@@ -29,6 +29,7 @@ export const HeroSection = ({ onPlayClick, onInfoClick }: HeroSectionProps) => {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { data: trending = [], isLoading: trendingLoading } = useTrending('all', 'week');
   const { data: popularMovies = [], isLoading: moviesLoading } = usePopularMovies();
@@ -69,8 +70,7 @@ export const HeroSection = ({ onPlayClick, onInfoClick }: HeroSectionProps) => {
 
   // Auto-rotate (pauses on hover/focus, respects reduced motion, stops when tab hidden)
   useEffect(() => {
-    if (count <= 1 || isPaused) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (count <= 1 || isPaused || prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
@@ -129,7 +129,7 @@ export const HeroSection = ({ onPlayClick, onInfoClick }: HeroSectionProps) => {
   const title = getTitle(active);
   const releaseDate = getDate(active);
   const releaseYear = releaseDate ? new Date(releaseDate).getFullYear() : null;
-  const matchPct = Math.min(99, Math.round(active.vote_average * 10));
+  const tmdbScore = active.vote_average > 0 ? active.vote_average.toFixed(1) : null;
   const genres = (active.genre_ids ?? [])
     .map((id) => GENRE_MAP[id])
     .filter(Boolean)
@@ -202,37 +202,43 @@ export const HeroSection = ({ onPlayClick, onInfoClick }: HeroSectionProps) => {
         </motion.div>
       </AnimatePresence>
 
-      {/* ── Cinematic overlays ───────────────────────────────────────── */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090C] via-[#08090C]/35 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090C] via-[#08090C]/70 to-transparent sm:via-[#08090C]/45 lg:via-[#08090C]/20" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/25 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)] sm:block" />
+      {/* ── Noir overlays: three restrained scrims + warm/cool spotlight ── */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090C] via-[#08090C]/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090C] via-[#08090C]/60 to-transparent sm:via-[#08090C]/35 lg:via-[#08090C]/12" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
+      <div className="cine-spotlight pointer-events-none absolute inset-0" />
 
       {/* ── Content ───────────────────────────────────────────────────── */}
       <div className="shell relative z-10 flex h-full flex-col justify-end pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-16 lg:pb-24">
         <AnimatePresence mode="wait">
           <motion.div
             key={`content-${mediaType}-${active.id}`}
-            initial={{ opacity: 0, y: 26 }}
+            id="hero-active-slide"
+            role="tabpanel"
+            aria-label={`Featured: ${title}`}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-[720px]"
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[760px]"
           >
-            {/* Eyebrow */}
-            <div className="mb-4 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cinema-red/40 bg-cinema-red/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF8795] backdrop-blur-md">
-                <Flame className="h-3 w-3" />
-                Featured
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/65">
-                {mediaType === 'tv' ? 'Series' : 'Film'}
-              </span>
-              {index === 0 && (
-                <span className="hidden text-[11px] font-medium tracking-wide text-white/45 sm:inline">
-                  · Trending this week
+            {/* Editorial eyebrow + vertical amber rail */}
+            <div className="cine-rail mb-5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="cine-index text-[11px] uppercase tracking-[0.22em]">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-              )}
+                <span className="h-3 w-px bg-white/25" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-cinema-amber">
+                  <Flame className="h-3 w-3" />
+                  Featured {mediaType === 'tv' ? 'Series' : 'Film'}
+                </span>
+                {index === 0 && (
+                  <span className="hidden text-[11px] font-medium tracking-wide text-white/60 sm:inline">
+                    · Trending this week
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Title */}
@@ -240,26 +246,22 @@ export const HeroSection = ({ onPlayClick, onInfoClick }: HeroSectionProps) => {
               {title}
             </h1>
 
-            {/* Meta */}
+            {/* Honest metadata — no fabricated "Match %" or hardcoded "HD" */}
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] sm:text-sm">
-              {matchPct > 0 && (
-                <span className="inline-flex items-center gap-1 font-bold text-cinema-emerald">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cinema-emerald" />
-                  {matchPct}% Match
+              {tmdbScore && (
+                <span className="inline-flex items-center gap-1.5 font-semibold text-cinema-amber">
+                  <Star className="h-3.5 w-3.5 fill-cinema-amber text-cinema-amber" />
+                  <span className="tabular-nums">{tmdbScore}</span>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">TMDB</span>
                 </span>
               )}
-              {releaseYear && <span className="font-medium text-white/75">{releaseYear}</span>}
-              {active.vote_average > 0 && (
-                <span className="inline-flex items-center gap-1 font-semibold text-white/85">
-                  <Star className="h-3.5 w-3.5 fill-cinema-gold text-cinema-gold" />
-                  {active.vote_average.toFixed(1)}
-                </span>
-              )}
-              <span className="meta-pill">{mediaType === 'tv' ? 'Series' : 'Movie'}</span>
-              <span className="meta-pill">HD</span>
+              {releaseYear && <span className="font-medium text-white/80 tabular-nums">{releaseYear}</span>}
+              <span className="meta-pill border-cinema-amber/30 text-cinema-amber">
+                {mediaType === 'tv' ? 'Series' : 'Movie'}
+              </span>
               {genres.length > 0 && (
-                <span className="hidden items-center gap-2 text-white/60 sm:inline-flex">
-                  <span className="h-1 w-1 rounded-full bg-white/40" />
+                <span className="hidden items-center gap-2 text-white/70 sm:inline-flex">
+                  <span className="h-1 w-1 rounded-full bg-cinema-amber/60" />
                   {genres.join(' · ')}
                 </span>
               )}

@@ -374,7 +374,12 @@ export const Navbar = () => {
 
           {/* Right: search, AI, notifications, profile */}
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 lg:gap-2">
-            <SearchBar />
+            {/* Search is compact icon-only below xl; full width at xl */}
+            <div className="relative w-full md:w-[300px] lg:w-[260px] xl:w-[220px] max-w-full">
+              <SearchBar
+                onSearchOpen={() => {}}
+              />
+            </div>
             <AiSearchPanel />
 
             {/* Notifications & preferences */}
