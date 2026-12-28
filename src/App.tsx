@@ -1,92 +1,54 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { lazy, Suspense } from "react";
-import { queryClient } from "@/lib/react-query";
-import ScrollToTop from "@/components/ScrollToTop";
-import ProfileSelection from "./pages/ProfileSelection";
-import AppLayout from "@/components/AppLayout";
-import { DeviceProvider } from "@/context/DeviceContext";
-import { SEO_CATEGORY_PAGES } from "@/lib/seo";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import Splash from "./components/Splash";
+import Sidebar, { BottomNav } from "./components/Sidebar";
+import DetailModal from "./components/DetailModal";
+import ToastHost from "./components/ToastHost";
+import HomePage from "./pages/HomePage";
+import BrowsePage from "./pages/BrowsePage";
+import SearchPage from "./pages/SearchPage";
+import MyListPage from "./pages/MyListPage";
+import WatchPage from "./pages/WatchPage";
+import AboutPage from "./pages/AboutPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { closeDetail } from "./lib/hooks";
 
-// Lazy load heavy routes; profile gate stays eager so "/" does not show a full-route spinner
-const Index = lazy(() => import("./pages/Index"));
-const Movies = lazy(() => import("./pages/Movies"));
-const TVShows = lazy(() => import("./pages/TVShows"));
-const NewAndPopular = lazy(() => import("./pages/NewAndPopular"));
-const MyList = lazy(() => import("./pages/MyList"));
-const Search = lazy(() => import("./pages/Search"));
-const Discover = lazy(() => import("./pages/Discover"));
-const Disclaimer = lazy(() => import("./pages/Disclaimer"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const MediaDetailPage = lazy(() => import("./pages/MediaDetailPage"));
-const FranchiseCollectionPage = lazy(() => import("./pages/FranchiseCollectionPage"));
-const CategoryBrowsePage = lazy(() => import("./pages/CategoryBrowsePage"));
-const AiSearchMobilePage = lazy(() => import("./pages/AiSearchMobilePage"));
-const ManyFlixWrapped = lazy(() => import("./pages/ManyFlixWrapped"));
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    closeDetail();
+  }, [pathname]);
+  return null;
+}
 
-// Loading component for route transitions
-const RouteLoader = () => (
-  <div
-    role="status"
-    aria-label="Loading page"
-    className="fixed inset-0 z-50 flex items-center justify-center bg-[#08090C]"
-  >
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(242,48,75,0.14),transparent_60%)]"
-    />
-    <div className="relative flex flex-col items-center gap-4">
-      <img src="/manyflix-mark.svg" alt="" className="h-9 w-9 object-contain" />
-      <div className="h-7 w-7 animate-spin rounded-full border-2 border-white/15 border-t-[#F2304B]" />
-    </div>
-  </div>
-);
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Splash />
+      <ScrollToTop />
+      <Sidebar />
+      <BottomNav />
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <DeviceProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <Suspense fallback={<RouteLoader />}>
-            <Routes>
-              <Route path="/" element={<ProfileSelection />} />
-              <Route path="/profiles" element={<ProfileSelection />} />
-              <Route element={<AppLayout />}>
-                <Route path="/browse" element={<Index />} />
-                <Route path="/movies" element={<Movies />} />
-                <Route path="/tv-shows" element={<TVShows />} />
-                <Route path="/new-popular" element={<NewAndPopular />} />
-                <Route path="/my-list" element={<MyList />} />
-                <Route path="/search" element={<Search />} />
-                <Route path="/discover" element={<Discover />} />
-                <Route path="/ai-search" element={<AiSearchMobilePage />} />
-                <Route path="/wrapped" element={<ManyFlixWrapped />} />
-                <Route path="/disclaimer" element={<Disclaimer />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/what-is-moonflix" element={<Navigate to="/about" replace />} />
-                <Route path="/franchise/:slug" element={<FranchiseCollectionPage />} />
-                <Route path="/movie/:slug" element={<MediaDetailPage />} />
-                <Route path="/tv/:slug" element={<MediaDetailPage />} />
-                <Route path="/anime/:slug" element={<MediaDetailPage />} />
-                {SEO_CATEGORY_PAGES.map((cat) => (
-                  <Route key={cat.path} path={cat.path} element={<CategoryBrowsePage />} />
-                ))}
-              </Route>
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-      </TooltipProvider>
-    </DeviceProvider>
-  </QueryClientProvider>
-);
+      <div className="relative min-h-screen md:ml-[84px]">
+        {/* ambient aurora */}
+        <div className="aurora-blob left-[10%] top-[8%] -z-10 h-[420px] w-[420px] bg-aur-violet/[0.07]" />
+        <div className="aurora-blob right-[5%] top-[45%] -z-10 h-[360px] w-[360px] bg-aur-cyan/[0.05]" />
+        <div className="aurora-blob bottom-[5%] left-[35%] -z-10 h-[300px] w-[300px] bg-aur-pink/[0.04]" />
 
-export default App;
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/browse" element={<BrowsePage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/list" element={<MyListPage />} />
+          <Route path="/watch/:id" element={<WatchPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </div>
+
+      <DetailModal />
+      <ToastHost />
+    </BrowserRouter>
+  );
+}
