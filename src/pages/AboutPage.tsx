@@ -1,99 +1,79 @@
-import { Link } from 'react-router-dom';
-import { Compass, Database, Heart, MonitorSmartphone } from 'lucide-react';
-import { PageHeader } from '@/components/PageHeader';
-import { SITE_NAME } from '@/lib/seo';
+import { Link } from "react-router-dom";
+import { Film, Globe, Palette, ShieldCheck } from "lucide-react";
+import { FILMS } from "../data/catalog";
 
-const FEATURES = [
-  {
-    icon: Compass,
-    title: 'Explore your way',
-    body: 'Browse trending titles, new releases, popular picks, and themed collections. Search for a title or open its detail page to see metadata, ratings, trailers, seasons, and related recommendations.',
-  },
-  {
-    icon: MonitorSmartphone,
-    title: 'Made for your devices',
-    body: 'ManyFlix adapts to desktop, mobile, tablet, and TV-sized screens. Profiles, watch history, and personal lists are stored locally in your browser.',
-  },
-  {
-    icon: Database,
-    title: 'Catalog information',
-    body: 'Movie and television metadata and artwork are provided by TMDB. ManyFlix is not endorsed or certified by TMDB. Third-party media availability depends on the services configured by the operator.',
-  },
-];
+export default function AboutPage() {
+  return (
+    <div className="mx-auto min-h-screen max-w-[820px] px-5 pb-24 pt-24 sm:px-10 md:pl-16">
+      <p className="eyebrow mb-2">The mission</p>
+      <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+        Cinema that belongs <span className="aurora-text">to everyone</span>
+      </h1>
+      <p className="mt-5 text-[15.5px] leading-relaxed text-ink/80">
+        ManyFlix is a free cinema of {FILMS.length} legendary films that have entered the public
+        domain — the movies that built horror, noir, science fiction and comedy, streaming in
+        their entirety, for everyone, forever.
+      </p>
 
-const AboutPage = () => (
-  <div className="pb-16">
-    <PageHeader
-      compact
-      eyebrow={`About · ${SITE_NAME}`}
-      title={
-        <>
-          Cinema, <span className="text-gradient">curated for you.</span>
-        </>
-      }
-      description={`${SITE_NAME} is a movie and television discovery experience built to make browsing collections, exploring genres, and finding your next watch simple.`}
-      crumbs={[
-        { label: 'Home', to: '/browse' },
-        { label: 'About' },
-      ]}
-      actions={
-        <>
-          <Link to="/browse" className="btn-primary-cinema !h-11 !px-5 text-sm">
-            <Compass className="h-4 w-4" />
-            Start browsing
-          </Link>
-          <Link to="/disclaimer" className="btn-glass-cinema !h-11 !px-5 text-sm">
-            Read the disclaimer
-          </Link>
-        </>
-      }
-    />
-
-    <div className="shell pt-8">
-      <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-        {FEATURES.map((feature) => {
-          const Icon = feature.icon;
-          return (
-            <section
-              key={feature.title}
-              className="group rounded-2xl border border-white/[0.07] bg-[#101319] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-cinema-card"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cinema-red/25 bg-cinema-red/10 text-cinema-red transition-transform duration-500 group-hover:scale-110">
-                <Icon className="h-5 w-5" />
+      <div className="mt-10 space-y-4">
+        {[
+          {
+            icon: Film,
+            title: "Full movies, not trailers",
+            body: "Every title in this library plays from first frame to last credits roll. No trailer bait, no locked content — the entire feature streams directly in your browser from the Internet Archive's servers.",
+          },
+          {
+            icon: Globe,
+            title: "Powered by the Internet Archive",
+            body: "The films are preserved and served by archive.org, a non-profit library of millions of free books, movies and software. Each title page links back to its source item, where you can also download the film.",
+          },
+          {
+            icon: ShieldCheck,
+            title: "Completely legal, completely free",
+            body: "Every film here is in the public domain — either its copyright expired or it was never properly renewed. That means you can watch, share and even remix these classics without restriction. Modern Hollywood titles are not, and can never be, part of this library.",
+          },
+          {
+            icon: Palette,
+            title: "Aurora Cinema design",
+            body: "The interface is built from scratch: an aurora-lit midnight theme, editorial typography, film-grain texture and a custom cinema player with speed control, picture-in-picture, resume-anywhere and keyboard shortcuts.",
+          },
+        ].map(({ icon: Icon, title, body }) => (
+          <div key={title} className="glass grain relative overflow-hidden rounded-xlg p-6">
+            <div className="aurora-blob -right-12 -top-12 h-32 w-32 bg-aur-violet/15" />
+            <div className="relative flex gap-4">
+              <span className="glass-strong flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-aur-cyan">
+                <Icon size={19} />
               </span>
-              <h2 className="mt-5 font-display text-lg font-bold tracking-[-0.02em] text-white">
-                {feature.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">{feature.body}</p>
-            </section>
-          );
-        })}
-      </div>
-
-      <div className="cinema-panel mt-8 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-cinema-red">
-            <Heart className="h-[18px] w-[18px]" />
-          </span>
-          <div>
-            <p className="font-display text-base font-bold text-white">
-              YOUR CINEMA. YOUR WORLD.
-            </p>
-            <p className="mt-0.5 text-sm text-white/50">
-              Built for people who love films as much as the people who make them.
-            </p>
+              <div>
+                <h2 className="font-display text-lg font-bold text-ink">{title}</h2>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{body}</p>
+              </div>
+            </div>
           </div>
-        </div>
-        <Link
-          to="/discover"
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-white/75 transition-colors hover:text-white"
-        >
-          Open Discover
-          <span aria-hidden="true">→</span>
-        </Link>
+        ))}
       </div>
-    </div>
-  </div>
-);
 
-export default AboutPage;
+      <div className="mt-12 flex flex-wrap gap-3">
+        <Link
+          to="/browse"
+          className="tap-scale rounded-full bg-gradient-to-r from-aur-violet to-aur-cyan px-6 py-3 font-display text-sm font-bold text-bg"
+        >
+          Explore the library
+        </Link>
+        <a
+          href="https://archive.org/details/feature_films"
+          target="_blank"
+          rel="noreferrer"
+          className="tap-scale glass rounded-full px-6 py-3 font-display text-sm font-bold text-ink"
+        >
+          More on archive.org
+        </a>
+      </div>
+
+      <p className="mt-14 border-t border-white/[0.06] pt-6 font-mono2 text-[10px] uppercase leading-relaxed tracking-[0.2em] text-muted/70">
+        Built with React, Vite, Tailwind & Framer Motion · Films streamed from archive.org ·
+        Metadata from the public record
+      </p>
+    </div>
+  );
+}
