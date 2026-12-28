@@ -76,7 +76,7 @@ export default function Spotlight() {
               {film.title}
             </h1>
             <p className="mt-3 font-display text-base italic text-muted sm:text-lg">
-              “{film.tagline}”
+              "{film.tagline}"
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.18em] text-muted">
               <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">{film.year}</span>
@@ -123,7 +123,7 @@ export default function Spotlight() {
               aria-label={`Show ${f.title}`}
               className={`h-1.5 rounded-full transition-all duration-500 ${
                 i === idx ? "w-8 bg-gradient-to-r from-aur-violet to-aur-cyan" : "w-1.5 bg-white/25 hover:bg-white/50"
-              }`
+              }}`
             />
           ))}
         </div>
