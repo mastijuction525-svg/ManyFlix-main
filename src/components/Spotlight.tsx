@@ -40,7 +40,7 @@ export default function Spotlight() {
         >
           <div
             className="absolute inset-0 scale-110 bg-cover bg-center blur-2xl saturate-150"
-            style={{ backgroundImage: `url(${thumbFor(film.archiveId)})` }}
+            style={{ backgroundImage: "url(" + thumbFor(film.archiveId) + ")" }}
           />
           <img
             src={thumbFor(film.archiveId)}
@@ -120,10 +120,13 @@ export default function Spotlight() {
             <button
               key={f.id}
               onClick={() => setIdx(i)}
-              aria-label={`Show ${f.title}`}
-              className={`h-1.5 rounded-full transition-all duration-500 ${
-                i === idx ? "w-8 bg-gradient-to-r from-aur-violet to-aur-cyan" : "w-1.5 bg-white/25 hover:bg-white/50"
-              }}`
+              aria-label={"Show " + f.title}
+              className={
+                "h-1.5 rounded-full transition-all duration-500 " +
+                (i === idx
+                  ? "w-8 bg-gradient-to-r from-aur-violet to-aur-cyan"
+                  : "w-1.5 bg-white/25 hover:bg-white/50")
+              }
             />
           ))}
         </div>
