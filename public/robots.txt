@@ -1,1 +1,4 @@
-Sitemap: https://manyflix-redesign.vercel.app/sitemap.xml
+User-agent: *
+Allow: /
+
+# ManyFlix — public-domain cinema streaming
