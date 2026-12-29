@@ -6,24 +6,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#050508",
-        bg2: "#0b0b16",
-        ink: "#f4f2ff",
-        muted: "#9490ad",
-        aur: {
-          violet: "#8b5cf6",
-          cyan: "#22d3ee",
-          pink: "#f472b6",
-          gold: "#fbbf24",
+        // Netflix-style base surfaces (kept under legacy names used by the app)
+        bg: "#141414",
+        bg2: "#181818",
+        ink: "#ffffff",
+        muted: "#b3b3b3",
+        // ManyFlix / Netflix accent palette
+        nf: {
+          black: "#141414",
+          surface: "#181818",
+          raised: "#2f2f2f",
+          red: "#E50914",
+          redhi: "#F6121E",
+          reddim: "#C11119",
+          gray: "#b3b3b3",
+          dim: "#777777",
+          border: "#404040",
         },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', '"Space Grotesk"', "sans-serif"],
-        body: ['"Space Grotesk"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
-      },
-      borderRadius: {
-        xlg: "1.15rem",
+        display: ['"Bebas Neue"', '"Arial Narrow"', "sans-serif"],
+        body: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "monospace"],
       },
       transitionTimingFunction: {
         cinema: "cubic-bezier(0.22, 1, 0.36, 1)",

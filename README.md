@@ -1,66 +1,50 @@
-<div align="center">
-  <img src="./public/manyflix-logo.svg" alt="ManyFlix" width="320" />
-  <h1>ManyFlix — Aurora Cinema Edition</h1>
-  <p>A free cinema of legendary public-domain films. Full movies, streamed from the Internet Archive.</p>
-</div>
+# ManyFlix
 
-<p align="center">
-  <img alt="React" src="https://img.shields.io/badge/React-18-149eca?logo=react&logoColor=white" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white" />
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06b6d4?logo=tailwindcss&logoColor=white" />
-</p>
+A Netflix-style streaming experience, rebuilt from scratch.
 
-<p align="center">
-  <a href="https://manyflix-redesign.vercel.app/">Live deployment</a>
-</p>
+![ManyFlix](public/manyflix-logo.svg)
 
-## What's new in this redesign
+## What's inside
 
-This is a complete ground-up rebuild of the interface and the playback experience:
+- **Netflix-style UI** — dark cinematic theme (#141414), red accents, top navbar,
+  rotating hero billboard, hover-preview rows, Top 10 charts with giant rank
+  numbers, detail modals with autoplay trailers, My List, search and browse.
+- **TMDB-powered catalog** — trending, popular, Top 10 in India, genre rows,
+  Indian cinema, anime and K-drama rows, plus search across movies & TV.
+  The TMDB v3 API key ships as a default in `src/lib/tmdb.ts`
+  (override with `VITE_TMDB_API_KEY` if you rotate keys).
+- **Free full-length movies** — a curated library of public-domain classics
+  (Night of the Living Dead, Metropolis, Nosferatu, The General…) that play
+  in full from the Internet Archive, with a custom player: resume anywhere,
+  speed control, PiP, keyboard shortcuts, double-tap seek on mobile.
+- **Trailer playback for modern titles** — every TMDB title opens a Netflix-style
+  modal with the official trailer, cast, runtime and "More Like This".
 
-- **Full-movie playback.** Every title streams in its entirety — no trailer-only dead ends. Films are served directly from the Internet Archive as public-domain features.
-- **Aurora Cinema design system.** Midnight-indigo theme with aurora gradients (violet → cyan → magenta), Bricolage Grotesque display type, film-grain texture, glass surfaces, and a left rail navigation on desktop with a floating bottom bar on mobile.
-- **Custom cinema player.** Seek bar with buffered indicator, ±10s skip (buttons, keyboard, and double-tap on mobile), volume, playback speed up to 2×, picture-in-picture, fullscreen, auto-hiding controls, and keyboard shortcuts (`space/k`, `←/→`, `↑/↓`, `f`, `m`, `j/l`).
-- **Resume anywhere.** Watch position is saved locally and offered back on every device session (“Continue watching” rail with progress bars).
-- **Self-contained catalog.** 21 verified public-domain classics with curated synopses, director and cast data — no API keys required.
-
-## The library
-
-Classics across genres: Night of the Living Dead, Metropolis, Nosferatu, The General, Charade, His Girl Friday, Plan 9 from Outer Space, House on Haunted Hill, Carnival of Souls, The Last Man on Earth, The Stranger, Detour, D.O.A., The Hitch-Hiker, Suddenly, Sherlock Jr., Steamboat Bill Jr., The Thief of Bagdad, The Cabinet of Dr. Caligari, Meet John Doe, and Angel and the Badman.
-
-## Technology
-
-React 18 · TypeScript · Vite · Tailwind CSS · React Router · Framer Motion · lucide-react
-
-## Get started
+## Run locally
 
 ```bash
-git clone <your-repository-url>
-cd manyflix
 npm install
 npm run dev
 ```
 
-The app runs on the URL Vite prints (default `http://localhost:8080`). No environment variables are required.
+Build for production:
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Build the production app |
-| `npm run preview` | Preview the production build |
-
-## Project layout
-
-```text
-public/              Logo, favicon, robots.txt
-src/
-  components/        Spotlight, rails, cards, player UI, modals
-  data/catalog.ts    The verified public-domain film catalog
-  lib/               Hooks (my list, progress, toasts) and formatters
-  pages/             Home, Browse, Search, My List, Watch, About
+```bash
+npm run build
 ```
 
-## Legal & sources
+## Deploy
 
-Every film in this library is in the **public domain** — copyright expired or was never renewed. Streams are served by [archive.org](https://archive.org) and each title page links back to its source item. This project does not host any video content itself. This product is not endorsed by or affiliated with the Internet Archive.
+The app is a static Vite build. Any static host works (Vercel, Netlify,
+GitHub Pages). `vercel.json` is included for Vercel.
+
+## Credits
+
+- Metadata, posters and trailers: [TMDB](https://www.themoviedb.org/) —
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+- Full movies: [Internet Archive](https://archive.org/) (public domain).
+
+## Note on content
+
+Full-length movies are limited to the public domain. Modern titles are
+represented by official trailers and metadata only — nothing here is pirated.
